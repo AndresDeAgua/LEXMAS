@@ -1,0 +1,9 @@
+extrator,dispositivo,transicao,codigos_E
+gemma3-27b,art11.par1.incIV,falha_em_D_limpo_em_E,
+gemma3-27b,art11.par16,falha_em_D_limpo_em_E,
+gemma3-27b,art11.par3,falha_em_D_limpo_em_E,
+gemma3-27b,art4.par1h,falha_em_D_limpo_em_E,
+qwen35-27b,art11.par1.incII,falha_em_D_limpo_em_E,
+qwen35-27b,art11.par21,falha_em_D_limpo_em_E,
+qwen35-9b,art11.par1.incIII,falha_em_D_limpo_em_E,
+qwen35-9b,art11.par18,limpo_em_D_falha_em_E,TRECHO_AUSENTE

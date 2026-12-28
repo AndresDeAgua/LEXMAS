@@ -1,0 +1,4005 @@
+{
+  "norma": {
+    "norma_id": "LEI-8248-1991",
+    "tipo": "lei",
+    "numero": "LEI-8248-1991",
+    "ano": 0,
+    "orgao": "",
+    "ementa": "",
+    "data_publicacao": null,
+    "url_fonte": null
+  },
+  "executado_em": "2026-10-17T11:21:22.790972+00:00",
+  "modelo_extrator": "qwen3.5:27b",
+  "modelo_validador": "",
+  "total_dispositivos": 132,
+  "dispositivos_com_regra": 83,
+  "regras": [
+    {
+      "regra": {
+        "regra_id": "A-0001",
+        "tipo": "elegibilidade",
+        "descricao": "Definição de controle efetivo da empresa para fins de elegibilidade em PD&I na Zona Franca de Manaus.",
+        "aplicacao": "Determina os requisitos mínimos de titularidade de capital e exercício de poder decisório para caracterizar o controle efetivo.",
+        "parametros": {
+          "percentual_minimo_capital": 51,
+          "direito_voto": true,
+          "exercicio_poder_decisorio": true,
+          "escopo_atividades": "todas as atividades, inclusive as de natureza tecnológica"
+        },
+        "condicoes": [
+          {
+            "campo": "titularidade_capital",
+            "operador": "gte",
+            "valor": 51
+          },
+          {
+            "campo": "direito_voto",
+            "operador": "eq",
+            "valor": true
+          },
+          {
+            "campo": "exercicio_poder_decisorio",
+            "operador": "eq",
+            "valor": true
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art1.par1",
+            "hash_texto": "af2e4a858849a23573a6f4de24088a588f0eccfab3ac5c269433c8be85459cde",
+            "trecho_literal": "Entende-se por controle efetivo da empresa, a titularidade direta ou indireta de, no mínimo, 51% (cinqüenta e um por cento) do capital com direito efetivo de voto, e o exercício, de fato e de direito, do poder decisório para gerir suas atividades, inclusive as de natureza tecnológica."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída com alta confiança baseada na definição explícita de controle efetivo contida no dispositivo.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0002",
+        "tipo": "elegibilidade",
+        "descricao": "As ações com direito a voto ou a dividendos fixos ou mínimos devem ser nominativas.",
+        "aplicacao": "Aplica-se às ações de empresas beneficiárias da Zona Franca de Manaus que conferem direito a voto ou dividendos fixos/mínimos.",
+        "parametros": {
+          "forma_requerida": "nominativa"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_direito",
+            "operador": "in",
+            "valor": [
+              "voto",
+              "dividendos_fixos",
+              "dividendos_minimos"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art1.par3",
+            "hash_texto": "7ae8e75fb9d76e4064d18825cc6a76e64d34fdcc9ee7ca2e010bfa64ec894ed7",
+            "trecho_literal": "As ações com direito a voto ou a dividendos fixos ou mínimos guardarão a forma nominativa."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do texto legal sobre a forma das ações.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0003",
+        "tipo": "elegibilidade",
+        "descricao": "Concessão de preferência nas aquisições de bens e serviços de informática e automação para órgãos e entidades da Administração Pública Federal, fundações públicas e organizações sob controle da União.",
+        "aplicacao": "Aquisições de bens e serviços de informática e automação por órgãos públicos federais e entidades controladas pela União.",
+        "parametros": {
+          "setor_alvo": "informatica_e_automacao",
+          "preferencia": true
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_entidade",
+            "operador": "in",
+            "valor": [
+              "Administracao_Publica_Federal_Direta",
+              "Administracao_Publica_Federal_Indireta",
+              "Fundacao_Publica",
+              "Organizacao_Controlada_Uniao"
+            ]
+          },
+          {
+            "campo": "objeto_aquisicao",
+            "operador": "in",
+            "valor": [
+              "bens_informatica",
+              "servicos_informatica",
+              "bens_automacao",
+              "servicos_automacao"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art3.caput",
+            "hash_texto": "9e496eec08b7492f54c172fae99b7105f77e6b45ef8300f6a3bba9d943dbeb68",
+            "trecho_literal": "Os órgãos e entidades da Administração Pública Federal, direta ou indireta, as fundações instituídas e mantidas pelo Poder Público e as demais organizações sob o controle direto ou indireto da União darão preferência, nas aquisições de bens e serviços de informática e automação"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "A regra estabelece uma obrigação de preferência (elegibilidade condicional) para compras públicas específicas, sem definir percentuais ou valores numéricos explícitos neste dispositivo.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0004",
+        "tipo": "elegibilidade",
+        "descricao": "Concessão de preferência na aquisição de bens e serviços de informática e automação para aqueles com tecnologia desenvolvida no País.",
+        "aplicacao": "Aquisições de bens e serviços de informática e automação por órgãos e entidades da Administração Pública Federal, fundações públicas e organizações sob controle da União.",
+        "parametros": {
+          "categoria_preferencial": "tecnologia_desenvolvida_no_pais",
+          "setor_alvo": "informatica_e_automacao"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_tecnologia",
+            "operador": "eq",
+            "valor": "desenvolvida_no_pais"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art3.caput.incI",
+            "hash_texto": "ae159590fe0a0f0c86c61fa65cc8bf47e593ec7c7446120ba84638a183ae7df0",
+            "trecho_literal": "bens e serviços com tecnologia desenvolvida no País;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída do inciso I que estabelece critério de preferência (elegibilidade) para compras públicas de TI.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0005",
+        "tipo": "elegibilidade",
+        "descricao": "Concessão de preferência na aquisição de bens e serviços produzidos mediante processo produtivo básico.",
+        "aplicacao": "Aquisições de bens e serviços de informática e automação por órgãos e entidades da Administração Pública Federal, fundações públicas e organizações sob controle da União.",
+        "parametros": {
+          "categoria_preferencia": "bens_e_servicos_processo_produtivo_basico",
+          "definicao_responsavel": "Poder Executivo"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_aquisicao",
+            "operador": "in",
+            "valor": [
+              "informatica",
+              "automacao"
+            ]
+          },
+          {
+            "campo": "origem_produto",
+            "operador": "eq",
+            "valor": "processo_produtivo_basico"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art3.caput.incII",
+            "hash_texto": "fe0b83cc1e83db3386026d6d9153c41884abd72e0918d9fc404c5d931ae9999d",
+            "trecho_literal": "bens e serviços produzidos de acordo com processo produtivo básico, na forma a ser definida pelo Poder Executivo."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída do inciso II que estabelece critério de elegibilidade para preferência em compras públicas, dependendo de definição futura do Poder Executivo.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0006",
+        "tipo": "elegibilidade",
+        "descricao": "Restrição de participação em pregão para aquisição de bens e serviços comuns de informática e automação a empresas que cumpram o Processo Produtivo Básico.",
+        "aplicacao": "Aquisição de bens e serviços de informática e automação considerados comuns via modalidade pregão por órgãos da Administração Pública Federal.",
+        "parametros": {
+          "modalidade": "pregao",
+          "requisito_obrigatorio": "Processo Produtivo Básico",
+          "base_legal_ppb": "Lei nº 8.248/1991 e Lei nº 8.387/1991"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_bem_servico",
+            "operador": "eq",
+            "valor": "informatica_automacao_comum"
+          },
+          {
+            "campo": "modalidade_licitacao",
+            "operador": "eq",
+            "valor": "pregao"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art3.par3",
+            "hash_texto": "d0fa838d2ed235fbb646783bba5dc333b7dbea3b218c3779280b964499a4c25d",
+            "trecho_literal": "A aquisição de bens e serviços de informática e automação, considerados como bens e serviços comuns nos termos do parágrafo único do art. 1o da Lei no 10.520, de 17 de julho de 2002, poderá ser realizada na modalidade pregão, restrita às empresas que cumpram o Processo Produtivo Básico nos termos desta Lei e da Lei no 8.387, de 30 de dezembro de 1991."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do dispositivo alvo que estabelece condição de elegibilidade (cumprimento do PPB) para participação em pregão específico.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0007",
+        "tipo": "elegibilidade",
+        "descricao": "Pessoas jurídicas que exerçam atividades de desenvolvimento ou produção de bens de tecnologias da informação e comunicação e investirem em PD&I nesse setor têm direito a crédito financeiro.",
+        "aplicacao": "Concessão de crédito financeiro decorrente do dispêndio mínimo efetivamente aplicado em atividades de PD&I no setor de TIC.",
+        "parametros": {
+          "setor_alvo": "tecnologias da informação e comunicação",
+          "tipo_beneficio": "credito_financeiro"
+        },
+        "condicoes": [
+          {
+            "campo": "atividade_principal",
+            "operador": "in",
+            "valor": [
+              "desenvolvimento de bens de TIC",
+              "produção de bens de TIC"
+            ]
+          },
+          {
+            "campo": "investimento_pd_i",
+            "operador": "gte",
+            "valor": 0
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.caput",
+            "hash_texto": "484e75f1ca9faedcd3c3b7497a4e592fa3de2d6a321868df13a4f0c4f8b5d877",
+            "trecho_literal": "As pessoas jurídicas que exerçam atividades de desenvolvimento ou produção de bens de tecnologias da informação e comunicação que investirem em atividades de pesquisa, desenvolvimento e inovação nesse setor farão jus a crédito financeiro decorrente do dispêndio mínimo efetivamente aplicado nessas atividades."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra de elegibilidade extraída com base na redação dada pela Lei nº 14.968/2024.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0008",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 95% do imposto devido para o período de 01/01/2001 a 31/12/2001.",
+        "aplicacao": "Imposto devido na Zona Franca de Manaus no ano de 2001",
+        "parametros": {
+          "percentual_reducao": 95,
+          "ano_inicio": 2001,
+          "mes_inicio": 1,
+          "dia_inicio": 1,
+          "ano_fim": 2001,
+          "mes_fim": 12,
+          "dia_fim": 31
+        },
+        "condicoes": [
+          {
+            "campo": "data_referencia",
+            "operador": "between",
+            "valor": [
+              "2001-01-01",
+              "2001-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par1.incI",
+            "hash_texto": "4e9b2d4e5f37cb0b2f8c679b6562982e513b7d295b8bf2dab614c6b30948c4df",
+            "trecho_literal": "redução de noventa e cinco por cento do imposto devido, de 1o de janeiro até 31 de dezembro de 2001;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída com base na descrição literal do percentual e período temporal.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0009",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 90% do imposto devido para o período de 1º de janeiro a 31 de dezembro de 2002.",
+        "aplicacao": "Imposto devido no âmbito da Zona Franca de Manaus conforme Lei nº 8.248/1991",
+        "parametros": {
+          "percentual_reducao": 90,
+          "ano_inicio": 2002,
+          "mes_inicio": 1,
+          "dia_inicio": 1,
+          "ano_fim": 2002,
+          "mes_fim": 12,
+          "dia_fim": 31
+        },
+        "condicoes": [
+          {
+            "campo": "data_referencia",
+            "operador": "between",
+            "valor": [
+              "2002-01-01",
+              "2002-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par1.incII",
+            "hash_texto": "17a0bd2b01fdd9ea8e5e911630ccde28f5d5563d5a838ae17dd73d7298a431f8",
+            "trecho_literal": "redução de noventa por cento do imposto devido, de 1o de janeiro até 31 de dezembro de 2002;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do texto do inciso, considerando o período temporal explícito e a porcentagem de redução.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0010",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 85% do imposto devido para o período de 01/01/2003 a 31/12/2003.",
+        "aplicacao": "Imposto devido na Zona Franca de Manaus no ano de 2003",
+        "parametros": {
+          "percentual_reducao": 85,
+          "ano_inicio": 2003,
+          "data_inicio": "2003-01-01",
+          "data_fim": "2003-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "ano_referencia",
+            "operador": "eq",
+            "valor": 2003
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par1.incIII",
+            "hash_texto": "f3cc9fe7dc7d7704abd95a75159b8a22cf2c0065b2a2ce6b9f7e3d311f840de3",
+            "trecho_literal": "redução de oitenta e cinco por cento do imposto devido, de 1o de janeiro até 31 de dezembro de 2003;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída com base no texto literal do inciso III do parágrafo único do artigo 4º da Lei nº 8.248/1991.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0011",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 80% do imposto devido para empresas na Zona Franca de Manaus no período especificado.",
+        "aplicacao": "Imposto devido por empresas beneficiárias da Lei nº 8.248/1991",
+        "parametros": {
+          "percentual_reducao": 80,
+          "data_inicio": "2004-01-01",
+          "data_fim": "2024-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "periodo_aplicacao",
+            "operador": "between",
+            "valor": [
+              "2004-01-01",
+              "2024-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par1.incIV",
+            "hash_texto": "ebf78824bffc121d2ca0c9794f317134c06e94f2df9f5c8391ed1007af3f8505",
+            "trecho_literal": "redução de 80% (oitenta por cento) do imposto devido, de 1o de janeiro de 2004 até 31 de dezembro de 2024; (Redação dada pela Lei nº 13.023, de 2014)"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída com base na redação dada pela Lei nº 13.023/2014.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0012",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 75% do imposto devido para o período de 01/01/2025 a 31/12/2026.",
+        "aplicacao": "Imposto devido na Zona Franca de Manaus conforme Lei 8.248/1991",
+        "parametros": {
+          "percentual_reducao": 75,
+          "data_inicio": "2025-01-01",
+          "data_fim": "2026-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "periodo_aplicacao",
+            "operador": "between",
+            "valor": [
+              "2025-01-01",
+              "2026-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par1.incV",
+            "hash_texto": "eabf39effbc6760c5e458e5dcb1ba5508c3fdb9a7fcdc1815ca4f9d4eb89393d",
+            "trecho_literal": "redução de 75% (setenta e cinco por cento) do imposto devido, de 1o de janeiro de 2025 a 31 de dezembro de 2026;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do texto do inciso V, parágrafo único do artigo 4º.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0013",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 70% do imposto devido para empresas na Zona Franca de Manaus.",
+        "aplicacao": "Imposto devido no período de vigência da redução.",
+        "parametros": {
+          "percentual_reducao": 70,
+          "data_inicio": "2027-01-01",
+          "data_fim": "2029-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "data_referencia",
+            "operador": "between",
+            "valor": [
+              "2027-01-01",
+              "2029-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par1.incVI",
+            "hash_texto": "69993800a23356653c34ef43dcb752bdbab67cae547bd968e6b9109b5cb47d0c",
+            "trecho_literal": "redução de 70% (setenta por cento) do imposto devido, de 1o de janeiro de 2027 até 31 de dezembro de 2029, quando será extinto."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída com base na redução percentual e no período de vigência explicitados no texto.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0014",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 95% do imposto devido para empresas na Zona Franca de Manaus no período especificado.",
+        "aplicacao": "Imposto devido por empresas beneficiárias da Lei nº 8.248/1991 no período de vigência.",
+        "parametros": {
+          "percentual_reducao": 95,
+          "data_inicio": "2004-01-01",
+          "data_fim": "2024-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "periodo_aplicacao",
+            "operador": "between",
+            "valor": [
+              "2004-01-01",
+              "2024-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par1d.incI",
+            "hash_texto": "c29330dbc2cbb912514a20ba5b2bc444a823584861edf563fb3cb1706aaa0f64",
+            "trecho_literal": "redução de 95% (noventa e cinco por cento) do imposto devido, de 1o de janeiro de 2004 até 31 de dezembro de 2024; (Incluído pela Lei nº 13.023, de 2014)"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do texto do dispositivo com clareza sobre percentual e período de vigência.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0015",
+        "tipo": "reducao_tributaria",
+        "descricao": "Concessão de redução de 90% do imposto devido para o período de 1º de janeiro de 2025 a 31 de dezembro de 2026.",
+        "aplicacao": "Imposto devido na Zona Franca de Manaus",
+        "parametros": {
+          "percentual_reducao": 90,
+          "data_inicio": "2025-01-01",
+          "data_fim": "2026-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "periodo_aplicacao",
+            "operador": "between",
+            "valor": [
+              "2025-01-01",
+              "2026-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par1d.incII",
+            "hash_texto": "1e948757992aaac5a262b811d4b4002f05529a626163d87d207c792cede64216",
+            "trecho_literal": "redução de 90% (noventa por cento) do imposto devido, de 1o de janeiro de 2025 até 31 de dezembro de 2026; e (Incluído pela Lei nº 13.023, de 2014)"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do texto do inciso II, parágrafo único do artigo 4º da Lei nº 8.248/1991.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0016",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 85% do imposto devido para empresas na Zona Franca de Manaus.",
+        "aplicacao": "Imposto devido no período de vigência da norma.",
+        "parametros": {
+          "percentual_reducao": 85,
+          "data_inicio": "2027-01-01",
+          "data_fim": "2029-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "data_referencia",
+            "operador": "between",
+            "valor": [
+              "2027-01-01",
+              "2029-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par1d.incIII",
+            "hash_texto": "d80eebd7ba4d80dba54a96bf6bfd389846a436bc244f9e7f165216f377687880",
+            "trecho_literal": "redução de 85% (oitenta e cinco por cento) do imposto devido, de 1o de janeiro de 2027 até 31 de dezembro de 2029, quando será extinto."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída com base na descrição explícita de percentual e período de vigência.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0017",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 95% do imposto devido para o período de 01/01/2025 a 31/12/2026.",
+        "aplicacao": "Imposto devido na Zona Franca de Manaus conforme Lei 8.248/1991",
+        "parametros": {
+          "percentual_reducao": 95,
+          "data_inicio": "2025-01-01",
+          "data_fim": "2026-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "periodo_aplicacao",
+            "operador": "between",
+            "valor": [
+              "2025-01-01",
+              "2026-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par1e.incI",
+            "hash_texto": "576b9d3f4370ff5fdf103d15e31f02fa588638e9d90b1039654c2206a8aa28cf",
+            "trecho_literal": "redução de 95% (noventa e cinco por cento) do imposto devido, de 1o de janeiro de 2025 até 31 de dezembro de 2026; e (Incluído pela Lei nº 13.023, de 2014)"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do texto do inciso I do parágrafo único do artigo 4º, com alteração da Lei 13.023/2014.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0018",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 85% do imposto devido para empresas na Zona Franca de Manaus.",
+        "aplicacao": "Imposto devido no período de vigência da redução.",
+        "parametros": {
+          "percentual_reducao": 85,
+          "data_inicio": "2027-01-01",
+          "data_fim": "2029-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "periodo_aplicacao",
+            "operador": "between",
+            "valor": [
+              "2027-01-01",
+              "2029-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par1e.incII",
+            "hash_texto": "d80eebd7ba4d80dba54a96bf6bfd389846a436bc244f9e7f165216f377687880",
+            "trecho_literal": "redução de 85% (oitenta e cinco por cento) do imposto devido, de 1o de janeiro de 2027 até 31 de dezembro de 2029, quando será extinto."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída com base no texto literal do dispositivo, incluindo percentual e período de vigência.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0019",
+        "tipo": "prazo",
+        "descricao": "Prazo mínimo de adaptação para a implementação da reorientação de atividades.",
+        "aplicacao": "Implementação da eventual reorientação prevista no § 1º-G do artigo 4º.",
+        "parametros": {
+          "duracao_meses": 24,
+          "tipo_prazo": "minimo"
+        },
+        "condicoes": [
+          {
+            "campo": "evento",
+            "operador": "eq",
+            "valor": "reorientacao_art4_par1g"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par1h",
+            "hash_texto": "f5c7583822da6a52967dabb9f09bb9d7f23b51bad56618c254ac2855b2fee797",
+            "trecho_literal": "A implementação da eventual reorientação de que trata o § 1º-G deste artigo obedecerá ao prazo mínimo de adaptação de 24 (vinte e quatro) meses."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do dispositivo alvo, estabelecendo um prazo mínimo obrigatório.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0020",
+        "tipo": "prazo",
+        "descricao": "Prazo para o Ministério da Economia e o Ministério da Ciência, Tecnologia, Inovações e Comunicações estabelecerem os processos produtivos básicos após solicitação fundamentada.",
+        "aplicacao": "Aplica-se à definição de processos produtivos básicos por parte dos Ministérios citados quando houver solicitação fundamentada da interessada.",
+        "parametros": {
+          "prazo_dias": 120,
+          "ponto_partida": "data_da_solicitacao_fundamentada",
+          "orgaos_responsaveis": "Ministerio_da_Economia_e_Ministerio_da_Ciencia_Tecnologia_Inovacoes_e_Comunicacoes"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_de_solicitacao",
+            "operador": "eq",
+            "valor": "fundamentada"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par2",
+            "hash_texto": "280f01ad7a0c47e4f57facb31fa12d154359e24eeff6efd5a26f7e15135262e2",
+            "trecho_literal": "O Ministério da Economia e o Ministério da Ciência, Tecnologia, Inovações e Comunicações estabelecerão os processos produtivos básicos de ofício ou no prazo de 120 (cento e vinte) dias, contado da data da solicitação fundamentada da interessada."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do dispositivo alvo referente ao prazo de resposta administrativa.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0021",
+        "tipo": "reducao_tributaria",
+        "descricao": "Concessão de redução de 95% do imposto devido para empresas na Zona Franca de Manaus.",
+        "aplicacao": "Imposto devido no período de vigência da norma.",
+        "parametros": {
+          "percentual_reducao": 95,
+          "data_inicio": "2004-01-01",
+          "data_fim": "2024-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "periodo_aplicacao",
+            "operador": "between",
+            "valor": [
+              "2004-01-01",
+              "2024-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par5.incI",
+            "hash_texto": "15baa238279ed214843501813bd48618f4f741489ae7549f055d42ae64e0d3ef",
+            "trecho_literal": "redução de 95% (noventa e cinco por cento) do imposto devido, de 1o de janeiro de 2004 a 31 de dezembro de 2024;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do texto da lei com data de vigência explícita.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0022",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 90% do imposto devido para o período de 1º de janeiro de 2025 a 31 de dezembro de 2026.",
+        "aplicacao": "Imposto devido na Zona Franca de Manaus conforme Lei nº 8.248/1991",
+        "parametros": {
+          "percentual_reducao": 90,
+          "data_inicio": "2025-01-01",
+          "data_fim": "2026-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "periodo_aplicacao",
+            "operador": "between",
+            "valor": [
+              "2025-01-01",
+              "2026-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par5.incII",
+            "hash_texto": "6fe3b61f8b5cc03b460127478106b353067027f2f9400b5d6e111a53f4355562",
+            "trecho_literal": "redução de 90% (noventa por cento) do imposto devido, de 1o de janeiro de 2025 a 31 de dezembro de 2026; e (Redação dada pela Lei nº 13.023, de 2014)"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do texto do dispositivo com valores explícitos de percentual e datas.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0023",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 70% do imposto devido para empresas na Zona Franca de Manaus.",
+        "aplicacao": "Imposto devido no período de vigência da redução.",
+        "parametros": {
+          "percentual_reducao": 70,
+          "data_inicio": "2027-01-01",
+          "data_fim": "2029-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "data_referencia",
+            "operador": "between",
+            "valor": [
+              "2027-01-01",
+              "2029-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par5.incIII",
+            "hash_texto": "69993800a23356653c34ef43dcb752bdbab67cae547bd968e6b9109b5cb47d0c",
+            "trecho_literal": "redução de 70% (setenta por cento) do imposto devido, de 1o de janeiro de 2027 até 31 de dezembro de 2029, quando será extinto."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída com base na redução percentual e período de vigência explicitados no texto.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0024",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 100% do imposto devido para beneficiários elegíveis no período estabelecido.",
+        "aplicacao": "Imposto devido na Zona Franca de Manaus conforme Lei 8.248/1991",
+        "parametros": {
+          "percentual_reducao": 100,
+          "data_inicio": "2010-12-15",
+          "data_fim": "2024-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "data_evento",
+            "operador": "between",
+            "valor": [
+              "2010-12-15",
+              "2024-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par7.incI",
+            "hash_texto": "1d1a3dce8f9287a5e7eefb87af1ecff34092155d60aae9e1b558e77cb87b2bc7",
+            "trecho_literal": "redução de 100% (cem por cento) do imposto devido, de 15 de dezembro de 2010 até 31 de dezembro de 2024; (Redação dada pela Lei nº 13.023, de 2014)"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do texto do inciso I, parágrafo 7º, artigo 4º da Lei 8.248/1991, com redação dada pela Lei 13.023/2014.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0025",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 95% do imposto devido para o período de 01/01/2025 a 31/12/2026.",
+        "aplicacao": "Imposto devido na Zona Franca de Manaus conforme Lei 8.248/1991",
+        "parametros": {
+          "percentual_reducao": 95,
+          "data_inicio": "2025-01-01",
+          "data_fim": "2026-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "periodo_aplicacao",
+            "operador": "between",
+            "valor": [
+              "2025-01-01",
+              "2026-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par7.incII",
+            "hash_texto": "fd614fae02c323864ec0341b3fc6c0d5e8ee75b0d32f85143c85af22cdfdb85f",
+            "trecho_literal": "redução de 95% (noventa e cinco por cento) do imposto devido, de 1o de janeiro de 2025 até 31 de dezembro de 2026;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do texto da lei com valores explícitos de percentual e datas.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0026",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 90% do imposto devido para empresas na Zona Franca de Manaus.",
+        "aplicacao": "Imposto devido no período de vigência da redução.",
+        "parametros": {
+          "percentual_reducao": 90,
+          "data_inicio": "2027-01-01",
+          "data_fim": "2029-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "data_referencia",
+            "operador": "between",
+            "valor": [
+              "2027-01-01",
+              "2029-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art4.par7.incIII",
+            "hash_texto": "25f2fc6a73f42235a15434f7e49267d4dcd8a20b1ca9c833ca3f24a7c55202ca",
+            "trecho_literal": "redução de 90% (noventa por cento) do imposto devido, de 1o de janeiro de 2027 até 31 de dezembro de 2029, quando será extinto."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída com base na redução percentual e período de vigência explicitados no dispositivo.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0027",
+        "tipo": "reducao_tributaria",
+        "descricao": "Isenção do Imposto sobre Produtos Industrializados (IPI) para compras de máquinas, equipamentos, aparelhos, instrumentos e insumos relacionados.",
+        "aplicacao": "Compras realizadas pelo CNPq ou por entidades sem fins lucrativos credenciadas no fomento, coordenação ou execução de programas de pesquisa científica ou ensino.",
+        "parametros": {
+          "tributo_isento": "IPI",
+          "beneficiario_principal": "CNPq",
+          "beneficiario_secundario": "Entidades sem fins lucrativos credenciadas",
+          "bens_eligiveis": "Máquinas, equipamentos, aparelhos, instrumentos, partes, peças de reposição, acessórias, matérias-primas e produtos intermediários",
+          "origem_bens": "Produzidos no País"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_entidade",
+            "operador": "in",
+            "valor": [
+              "CNPq",
+              "Entidade sem fins lucrativos credenciada"
+            ]
+          },
+          {
+            "campo": "atividade_entidade",
+            "operador": "in",
+            "valor": [
+              "Fomento de pesquisa científica",
+              "Coordenação de pesquisa científica",
+              "Execução de pesquisa científica",
+              "Ensino"
+            ]
+          },
+          {
+            "campo": "origem_produto",
+            "operador": "eq",
+            "valor": "Brasil"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art8.caput",
+            "hash_texto": "abd9c0991f3fe4561f760b9de7efc1efde5ae45d89dc219c5cd8089780357741",
+            "trecho_literal": "São isentas do Imposto sobre Produtos Industrializados (IPI) as compras de máquinas, equipamentos, aparelhos e instrumentos produzidos no País, bem como suas partes e peças de reposição, acessórias, matérias-primas e produtos intermediários realizadas pelo Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq) e por entidades sem fins lucrativos ativas no fomento, na coordenação ou na execução de programa de pesquisa científica ou de ensino devidamente credenciadas naquele conselho."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do texto da isenção tributária com definição clara de beneficiários e bens elegíveis.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0028",
+        "tipo": "reducao_tributaria",
+        "descricao": "Manutenção e utilização do crédito de IPI para matérias-primas, produtos intermediários e material de embalagem empregados na industrialização dos bens isentos.",
+        "aplicacao": "Empresas ou entidades que industrializam bens isentos conforme o artigo 8 da Lei 8.248/1991",
+        "parametros": {
+          "tipo_credito": "IPI",
+          "bens_eligiveis": "matérias-primas, produtos intermediários e material de embalagem"
+        },
+        "condicoes": [
+          {
+            "campo": "finalidade_bem",
+            "operador": "eq",
+            "valor": "industrializacao_bens_isentos_art8"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art8.paru",
+            "hash_texto": "2e1db729780456820cf17f1f2984d1d36cdc8c86e72086ff46d3a4bd1b251404",
+            "trecho_literal": "São asseguradas a manutenção e a utilização do crédito do Imposto sobre Produtos Industrializados (IPI) a matérias-primas, produtos intermediários e material de embalagem empregados na industrialização dos bens de que trata este artigo."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do parágrafo único do artigo 8, garantindo o direito ao crédito de IPI para insumos específicos.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0029",
+        "tipo": "penalidade",
+        "descricao": "Suspensão da concessão do benefício e ressarcimento dos valores usufruídos com atualização e multas em caso de não cumprimento das exigências ou não aprovação dos demonstrativos.",
+        "aplicacao": "Empresas beneficiárias da Lei 8.248/1991 que descumprirem exigências legais ou tiverem seus demonstrativos reprovados.",
+        "parametros": {
+          "acao_principal": "suspensao_beneficio",
+          "acao_secundaria": "ressarcimento_integral",
+          "incide_atualizacao": true,
+          "incide_multa_fiscal": true
+        },
+        "condicoes": [
+          {
+            "campo": "cumprimento_exigencias",
+            "operador": "eq",
+            "valor": false
+          },
+          {
+            "campo": "aprovacao_demonstrativos_art11_incisoI",
+            "operador": "eq",
+            "valor": false
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art9.caput",
+            "hash_texto": "fe665866baf9757d4c71c01b07a024c4a05b9cc17fd6e7685c6058eda5d46a2e",
+            "trecho_literal": "Na hipótese de não cumprimento das exigências desta Lei ou de não aprovação dos demonstrativos referidos no inciso I do § 9º do art. 11 desta Lei, a concessão do benefício poderá ser suspensa, sem prejuízo do ressarcimento dos benefícios anteriormente usufruídos, atualizados e acrescidos de multas pecuniárias aplicáveis aos débitos fiscais relativos aos tributos da mesma natureza."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída com base na redação dada pela Lei nº 13.674/2018. A penalidade envolve suspensão e ressarcimento retroativo.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0030",
+        "tipo": "elegibilidade",
+        "descricao": "Condição de elegibilidade para crédito financeiro: investimento mínimo em PD&I no setor de TIC.",
+        "aplicacao": "Pessoas jurídicas beneficiárias que investem anualmente em atividades de pesquisa, desenvolvimento e inovação referentes ao setor de tecnologias da informação e comunicação.",
+        "parametros": {
+          "setor_alvo": "tecnologias da informação e comunicação",
+          "localizacao_investimento": "no País"
+        },
+        "condicoes": [
+          {
+            "campo": "investimento_anual_pd_i",
+            "operador": "gte",
+            "valor": 5.0
+          },
+          {
+            "campo": "base_calculo",
+            "operador": "eq",
+            "valor": "faturamento_bruto_mercado_interno_bens_tic"
+          },
+          {
+            "campo": "cumpre_processo_produtivo_basico",
+            "operador": "eq",
+            "valor": true
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.caput",
+            "hash_texto": "d0062fcaab1b4fda79d919499ad655beaa71ac6b798d56a71f22feb2d89a79aa",
+            "trecho_literal": "Farão jus ao crédito financeiro de que trata o art. 4º desta Lei as pessoas jurídicas beneficiárias que investirem anualmente, no País, em atividades de pesquisa, desenvolvimento e inovação referentes ao setor de tecnologias da informação e comunicação, no mínimo 5% (cinco por cento) da base de cálculo formada pelo faturamento bruto no mercado interno, decorrente da comercialização de bens de tecnologias da informação e comunicação definidos no art. 16-A, e que cumprirem o processo produtivo básico."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída combinando a condição de investimento mínimo (5%) com os requisitos de setor e processo produtivo básico.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0031",
+        "tipo": "percentual_minimo",
+        "descricao": "Percentual mínimo de investimento em PD&I para obtenção do benefício.",
+        "aplicacao": "Cálculo do montante investido em relação à base de cálculo definida.",
+        "parametros": {
+          "valor_percentual": "5.0",
+          "base_calculo_definicao": "faturamento bruto no mercado interno de bens de TIC (art. 16-A)"
+        },
+        "condicoes": [
+          {
+            "campo": "investimento_anual_pd_i",
+            "operador": "gte",
+            "valor": 5.0
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.caput",
+            "hash_texto": "d0062fcaab1b4fda79d919499ad655beaa71ac6b798d56a71f22feb2d89a79aa",
+            "trecho_literal": "...no mínimo 5% (cinco por cento) da base de cálculo formada pelo faturamento bruto no mercado interno, decorrente da comercialização de bens de tecnologias da informação e comunicação definidos no art. 16-A..."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Extração direta do percentual mínimo estipulado no texto.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0032",
+        "tipo": "base_calculo",
+        "descricao": "Definição da base de cálculo para o percentual de investimento.",
+        "aplicacao": "Determinação do valor sobre o qual se aplica a alíquota mínima de 5%.",
+        "parametros": {
+          "composicao_base": "faturamento bruto no mercado interno",
+          "origem_receita": "comercialização de bens de tecnologias da informação e comunicação",
+          "referencia_artigo_bens": "art. 16-A"
+        },
+        "condicoes": [],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.caput",
+            "hash_texto": "d0062fcaab1b4fda79d919499ad655beaa71ac6b798d56a71f22feb2d89a79aa",
+            "trecho_literal": "...base de cálculo formada pelo faturamento bruto no mercado interno, decorrente da comercialização de bens de tecnologias da informação e comunicação definidos no art. 16-A..."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Definição explícita da base de cálculo presente no dispositivo.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0033",
+        "tipo": "distribuicao",
+        "descricao": "Os recursos do inciso III do § 1º do art. 11 destinam-se exclusivamente à promoção de projetos estratégicos de pesquisa e desenvolvimento em tecnologias da informação e comunicação, inclusive em segurança da informação.",
+        "aplicacao": "Alocação de recursos financeiros provenientes do crédito financeiro para fins específicos de PD&I em TIC.",
+        "parametros": {
+          "destino_exclusivo": "projetos estratégicos de pesquisa e desenvolvimento em tecnologias da informação e comunicação",
+          "inclusao_especifica": "segurança da informação"
+        },
+        "condicoes": [
+          {
+            "campo": "origem_recurso",
+            "operador": "eq",
+            "valor": "inciso III do § 1º do art. 11"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par2",
+            "hash_texto": "818762b2663794fe403ba93ae0f1aa8791a53a818b24081253aa3b15f745d4e1",
+            "trecho_literal": "Os recursos de que trata o inciso III do § 1º deste artigo destinam-se, exclusivamente, à promoção de projetos estratégicos de pesquisa e desenvolvimento em tecnologias da informação e comunicação, inclusive em segurança da informação."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do dispositivo alvo que define a destinação exclusiva de recursos específicos.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0034",
+        "tipo": "prazo",
+        "descricao": "Vigência dos incentivos fiscais até o exercício de 1997, com início a partir da publicação da lei.",
+        "aplicacao": "Incentivos fiscais previstos na Lei 8.248/1991, exceto os do art. 6º e os destinados a empresas de informática que não preencham requisitos específicos.",
+        "parametros": {
+          "data_fim_exercicio": 1997,
+          "inicio_vigencia": "publicacao"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_incentivo",
+            "operador": "neq",
+            "valor": "artigo_6"
+          },
+          {
+            "campo": "setor_empresa",
+            "operador": "neq",
+            "valor": "informatica_nao_conforme"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art10.caput",
+            "hash_texto": "3dfb23bee52cc6456ca683edde61d86cefa507b9eae93cd928e8d75c4e7a1b36",
+            "trecho_literal": "os incentivos fiscais previstos nesta lei, salvo quando nela especificado em contrario (art. 4), vigorarao ate o exercicio de 1997 e entrarao em vigencia a partir da sua publicacao, excetuados os constantes de seu art. 6 e aqueles a serem usufruidos pelas empresas fabricantes de bens e servicos de informatica que nao preencham os requisitos do"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "O texto fornecido está truncado no final ('requisitos do'), o que impede a extração completa das condições de elegibilidade para o setor de informática, mas permite a definição clara do prazo de vigência e as exceções explícitas.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0035",
+        "tipo": "percentual_minimo",
+        "descricao": "Percentual mínimo de investimento em PD&I mediante convênio com ICTs ou instituições públicas credenciadas.",
+        "aplicacao": "Investimentos realizados por pessoas jurídicas beneficiárias através de convênios com Instituições Científica, Tecnológica e de Inovação (ICTs) ou instituições de pesquisa/ensino superior mantidas pelo poder público e credenciadas.",
+        "parametros": {
+          "percentual_minimo": "1.0",
+          "tipo_convênio": "convênio com ICTs ou instituições públicas credenciadas"
+        },
+        "condicoes": [
+          {
+            "campo": "modalidade_investimento",
+            "operador": "eq",
+            "valor": "convênio_com_ict_ou_publica_credenciada"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par1.incI",
+            "hash_texto": "a1c2624b30bf5c23dd263b804cc59aff4225f48d3efa0f1900ed475bd1a1065e",
+            "trecho_literal": "mediante convênio com Instituições Científica, Tecnológica e de Inovação (ICTs), bem como com instituições de pesquisa ou instituições de ensino superior mantidas pelo poder público, credenciadas pelo comitê de que trata o § 19 deste artigo, e, neste caso, será aplicado percentual igual ou superior a 1% (um por cento);"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do inciso I do parágrafo 1º do art. 11, estabelecendo o piso de 1% para a modalidade específica de convênio.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0036",
+        "tipo": "percentual_minimo",
+        "descricao": "Aplicação de percentual mínimo de 0,8% para investimentos em PD&I mediante convênio com ICTs ou instituições públicas credenciadas nas regiões de influência da Sudam, Sudene e Centro-Oeste (exceto ZFM).",
+        "aplicacao": "Investimentos em atividades de pesquisa, desenvolvimento e inovação realizados mediante convênio.",
+        "parametros": {
+          "percentual_minimo": "0.8",
+          "regioes_aplicaveis": "Sudam, Sudene, Centro-Oeste",
+          "excecao_regiao": "Zona Franca de Manaus",
+          "tipo_parceiro": "ICTs, instituições de pesquisa ou ensino superior públicas"
+        },
+        "condicoes": [
+          {
+            "campo": "modalidade_investimento",
+            "operador": "eq",
+            "valor": "convênio"
+          },
+          {
+            "campo": "tipo_parceiro",
+            "operador": "in",
+            "valor": [
+              "ICTs",
+              "instituição de pesquisa pública",
+              "instituição de ensino superior pública"
+            ]
+          },
+          {
+            "campo": "localizacao_parceiro",
+            "operador": "in",
+            "valor": [
+              "região de influência Sudam",
+              "região de influência Sudene",
+              "região Centro-Oeste"
+            ]
+          },
+          {
+            "campo": "excecao_localizacao",
+            "operador": "neq",
+            "valor": "Zona Franca de Manaus"
+          },
+          {
+            "campo": "credenciamento",
+            "operador": "eq",
+            "valor": true
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par1.incII",
+            "hash_texto": "648a2b7fff9d763b4b49318a05d2c6743c5197f92f2d235aebcbc7e34a14d1b8",
+            "trecho_literal": "mediante convênio com ICTs, bem como com instituições de pesquisa ou instituições de ensino superior mantidas pelo poder público, com sede ou estabelecimento principal situado nas regiões de influência da Sudam, da Sudene e da região Centro-Oeste, excetuada a Zona Franca de Manaus, credenciadas pelo comitê de que trata o § 19 deste artigo, e, neste caso, será aplicado percentual igual ou superior a 0,8% (oito décimos por cento);"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do inciso II do parágrafo 1º do artigo 11, estabelecendo um percentual mínimo condicional à modalidade de convênio e localização dos parceiros.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0037",
+        "tipo": "percentual_minimo",
+        "descricao": "Percentual mínimo de investimento em recursos financeiros depositados no FNDCT para empresas que não atingiram o mínimo anual de PD&I.",
+        "aplicacao": "Aplica-se aos investimentos residuais em atividades de pesquisa, desenvolvimento e inovação que não atingiram os mínimos fixados no art. 11, quando optados pela forma de recursos financeiros depositados no FNDCT.",
+        "parametros": {
+          "percentual_minimo": "0.5",
+          "destino_recurso": "Fundo Nacional de Desenvolvimento Científico e Tecnológico (FNDCT)",
+          "periodicidade_deposito": "trimestral"
+        },
+        "condicoes": [
+          {
+            "campo": "forma_investimento",
+            "operador": "eq",
+            "valor": "recursos_financeiros_FNDCT"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par1.incIII",
+            "hash_texto": "3cc12fb3f62c8c12547f4149cedabfed0f38a8674394478a3d75b899c8424980",
+            "trecho_literal": "sob a forma de recursos financeiros, depositados trimestralmente no Fundo Nacional de Desenvolvimento Científico e Tecnológico (FNDCT), criado pelo Decreto-Lei nº 719, de 31 de julho de 1969, e restabelecido pela Lei nº 8.172, de 18 de janeiro de 1991, e, neste caso, deverá ser aplicado percentual igual ou superior a 0,5% (cinco décimos por cento); e"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do inciso III do parágrafo 1º do art. 11, condicionada à forma de investimento em recursos financeiros no FNDCT.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0038",
+        "tipo": "distribuicao",
+        "descricao": "Permite a aplicação de recursos residuais em programas e projetos de interesse nacional nas áreas de tecnologias da informação e comunicação, considerados prioritários pelo comitê do § 19 do art. 11.",
+        "aplicacao": "Aplica-se aos investimentos não atingidos no mínimo fixado no art. 11, que devem ser aplicados conforme o parágrafo 1º do mesmo artigo.",
+        "parametros": {
+          "area_foco": "tecnologias da informação e comunicação",
+          "critorio_prioridade": "comite_art11_par19",
+          "base_normativa_aplicacao": "Decreto-Lei nº 719/1969, art. 3º-B, parágrafo único",
+          "orgao_regulador": "Ministério da Ciência, Tecnologia e Inovação"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_investimento",
+            "operador": "eq",
+            "valor": "residual_art11"
+          },
+          {
+            "campo": "area_tecnologica",
+            "operador": "in",
+            "valor": [
+              "tecnologias da informação e comunicação"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par1.incIV",
+            "hash_texto": "3a1c4b76b3dae74f30280a4c489bbabc97f321f76477b8a41679249c1bcf2c23",
+            "trecho_literal": "sob a forma de aplicação em programas e projetos de interesse nacional nas áreas de tecnologias da informação e comunicação considerados prioritários pelo comitê de que trata o § 19 deste artigo, os quais obedecerão aos critérios de aplicação de recursos de que trata o parágrafo único do art. 3º-B do Decreto-Lei nº 719, de 31 de julho de 1969, conforme regulamento a ser editado pelo Ministério da Ciência, Tecnologia e Inovação e ouvido o referido comitê, podendo essa aplicação substituir os percentuais previstos nos incisos I, II e III deste parágrafo."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída do inciso IV do § 1º do art. 11, que define uma modalidade alternativa de aplicação dos recursos residuais, substituindo os percentuais dos incisos anteriores.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0039",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 5% nos investimentos em PD&I para o período de 01/01/2001 a 31/12/2001.",
+        "aplicacao": "Aplica-se aos investimentos realizados no período especificado, reduzindo o montante elegível para crédito financeiro.",
+        "parametros": {
+          "percentual_reducao": "5.0",
+          "data_inicio": "2001-01-01",
+          "data_fim": "2001-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "periodo_investimento",
+            "operador": "between",
+            "valor": [
+              "2001-01-01",
+              "2001-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par6.incI",
+            "hash_texto": "0ada9f3bd072c5d202b309325fe39db3aa5d085ab75df1fb3508d836c5be5056",
+            "trecho_literal": "em cinco por cento, de 1o de janeiro de 2001 até 31 de dezembro de 2001;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do inciso I do parágrafo 6º do artigo 11, que especifica a redução percentual e o período de vigência.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0040",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 10% nos investimentos em PD&I para o período de 1º de janeiro a 31 de dezembro de 2002.",
+        "aplicacao": "Aplica-se aos investimentos mencionados no art. 11 da Lei nº 8.248/1991, referentes ao ano de 2002.",
+        "parametros": {
+          "percentual_reducao": 10,
+          "ano_aplicacao": 2002,
+          "data_inicio": "2002-01-01",
+          "data_fim": "2002-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "ano_referencia",
+            "operador": "eq",
+            "valor": 2002
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par6.incII",
+            "hash_texto": "8f53aa97ca90f8e14190f421cf8054ba02838bc9f9f05ccba312da8f925a2f36",
+            "trecho_literal": "em dez por cento, de 1o de janeiro até 31 de dezembro de 2002;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra específica de redução percentual para o ano de 2002, conforme inciso II do parágrafo 6º do art. 11.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0041",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 15% nos investimentos em PD&I para o período de 1º de janeiro a 31 de dezembro de 2003.",
+        "aplicacao": "Aplica-se aos investimentos mencionados no art. 11 da Lei nº 8.248/1991, referentes ao ano de 2003.",
+        "parametros": {
+          "percentual_reducao": 15,
+          "ano_aplicacao": 2003,
+          "data_inicio": "2003-01-01",
+          "data_fim": "2003-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "ano_referencia",
+            "operador": "eq",
+            "valor": 2003
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par6.incIII",
+            "hash_texto": "685205ca00b4b62e6d54fd922d06b2b24cdd94a4530f26498fc1bbeb646cd063",
+            "trecho_literal": "em quinze por cento, de 1o de janeiro até 31 de dezembro de 2003;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra específica para o ano de 2003, derivada do inciso III do parágrafo 6º do art. 11.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0042",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 20% nos investimentos em PD&I para o período de 1º de janeiro de 2004 até 31 de dezembro de 2029.",
+        "aplicacao": "Aplica-se aos investimentos de que trata o art. 11 da Lei nº 8.248/1991, referentes a atividades de pesquisa, desenvolvimento e inovação em tecnologias da informação e comunicação.",
+        "parametros": {
+          "percentual_reducao": 20,
+          "data_inicio": "2004-01-01",
+          "data_fim": "2029-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "ano_referencia",
+            "operador": "between",
+            "valor": [
+              "2004",
+              "2029"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par6.incIV",
+            "hash_texto": "c59066dc52a939f56c6e64454aafae87a55327db884d98c9c0aaccd2dd69bfef",
+            "trecho_literal": "em 20% (vinte por cento), de 1o de janeiro de 2004 até 31 de dezembro de 2029;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do inciso IV do parágrafo 6º do art. 11, que estabelece percentual e período de vigência para redução dos investimentos.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0043",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de três por cento no crédito financeiro para investimentos em TI comercializados na região Centro-Oeste e regiões de influência da Sudam/Sudene, válida entre 01/01/2002 e 31/12/2002.",
+        "aplicacao": "Investimentos relacionados à comercialização de bens e serviços de tecnologias da informação e comunicação produzidos na região Centro-Oeste e nas regiões de influência da Sudam e da Sudene.",
+        "parametros": {
+          "percentual_reducao": "3.0",
+          "data_inicio": "2002-01-01",
+          "data_fim": "2002-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "regiao_producao",
+            "operador": "in",
+            "valor": [
+              "Centro-Oeste",
+              "Influência Sudam",
+              "Influência Sudene"
+            ]
+          },
+          {
+            "campo": "data_referencia",
+            "operador": "between",
+            "valor": [
+              "2002-01-01",
+              "2002-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par7.incI",
+            "hash_texto": "e4728e0b7bd8eac53a00a018dd6cd46172360f6dc70ed0497f72214aa089bfb5",
+            "trecho_literal": "em três por cento, de 1o de janeiro até 31 de dezembro de 2002;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída considerando o contexto do parágrafo anterior (art11.par7) que define a aplicação regional e o tipo de benefício.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0044",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de oito por cento aplicável a investimentos em TI comercializados na região Centro-Oeste e regiões de influência da Sudam/Sudene no período de 2003.",
+        "aplicacao": "Investimentos relacionados à comercialização de bens e serviços de tecnologias da informação e comunicação produzidos na região Centro-Oeste e nas regiões de influência da Sudam e da Sudene, no ano de 2003.",
+        "parametros": {
+          "percentual_reducao": "8.0",
+          "ano_inicio": 2003,
+          "mes_inicio": 1,
+          "dia_inicio": 1,
+          "ano_fim": 2003,
+          "mes_fim": 12,
+          "dia_fim": 31
+        },
+        "condicoes": [
+          {
+            "campo": "regiao_producao",
+            "operador": "in",
+            "valor": [
+              "Centro-Oeste",
+              "Influência Sudam",
+              "Influência Sudene"
+            ]
+          },
+          {
+            "campo": "setor_atividade",
+            "operador": "eq",
+            "valor": "Tecnologias da Informação e Comunicação"
+          },
+          {
+            "campo": "ano_referencia",
+            "operador": "eq",
+            "valor": 2003
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par7.incII",
+            "hash_texto": "44f3b9f93982d529dc61f91b49633d0aad8f1e230fbec709086a6c053db1aa83",
+            "trecho_literal": "em oito por cento, de 1o de janeiro até 31 de dezembro de 2003;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída considerando o contexto do parágrafo anterior (art11.par7) que define a aplicação regional e setorial para os percentuais listados nos incisos.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0045",
+        "tipo": "reducao_tributaria",
+        "descricao": "Redução de 20% no crédito financeiro para investimentos em TI comercializados na região Centro-Oeste e regiões de influência da Sudam/Sudene.",
+        "aplicacao": "Investimentos relacionados à comercialização de bens e serviços de tecnologias da informação e comunicação produzidos na região Centro-Oeste e nas regiões de influência da Sudam e da Sudene.",
+        "parametros": {
+          "percentual_reducao": 20,
+          "data_inicio": "2004-01-01",
+          "data_fim": "2029-12-31"
+        },
+        "condicoes": [
+          {
+            "campo": "regiao_producao",
+            "operador": "in",
+            "valor": [
+              "Centro-Oeste",
+              "Influência Sudam",
+              "Influência Sudene"
+            ]
+          },
+          {
+            "campo": "data_referencia",
+            "operador": "between",
+            "valor": [
+              "2004-01-01",
+              "2029-12-31"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par7.incIII",
+            "hash_texto": "b6a0525f624fa175b1d9ce0338f55533de7c376a23b8b0ba3423f08dfaa3aab4",
+            "trecho_literal": "em 20% (vinte por cento), de 1º de janeiro de 2004 até 31 de dezembro de 2029;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída do inciso III do §7º do art. 11, que define o percentual de redução e o período de vigência para a região específica mencionada no parágrafo anterior.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0046",
+        "tipo": "distribuicao",
+        "descricao": "A redução tributária referente aos §§ 6º e 7º do art. 11 deve ser aplicada de forma proporcional entre as diferentes formas de investimento previstas no artigo.",
+        "aplicacao": "Cálculo da alocação da redução de imposto sobre a renda quando houver múltiplas modalidades de investimento em PD&I.",
+        "parametros": {
+          "metodo_distribuicao": "proporcional",
+          "referencia_artigo": "art11"
+        },
+        "condicoes": [
+          {
+            "campo": "forma_investimento",
+            "operador": "in",
+            "valor": [
+              "investimentos_previstos_art11"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par8",
+            "hash_texto": "81a6157358ae16c3476dce137ef6f972436382737a444d78480b8a889c5e035d",
+            "trecho_literal": "A redução de que tratam os §§ 6o e 7o deverá ocorrer de modo proporcional dentre as formas de investimento previstas neste artigo."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do dispositivo alvo que define o método de distribuição da redução tributária.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0047",
+        "tipo": "obrigacao_acessoria",
+        "descricao": "Encaminhamento anual de informações ao Poder Executivo pelas empresas beneficiárias.",
+        "aplicacao": "Empresas beneficiárias do crédito financeiro em PD&I no setor de TIC na Zona Franca de Manaus.",
+        "parametros": {
+          "periodicidade": "anual",
+          "destinatario": "Poder Executivo",
+          "base_regulamentar": "Regulamento a ser editado pelo Ministro de Estado da Ciência, Tecnologia, Inovações e Comunicações"
+        },
+        "condicoes": [
+          {
+            "campo": "status_empresa",
+            "operador": "eq",
+            "valor": "beneficiaria_credito_financeiro_TIC"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par9",
+            "hash_texto": "17c35c818e4bb1713cb072ba76f295eb73bf4ff7c7f5a4c3027c252e69a06e31",
+            "trecho_literal": "As empresas beneficiárias encaminharão anualmente ao Poder Executivo, conforme regulamento a ser editado pelo Ministro de Estado da Ciência, Tecnologia, Inovações e Comunicações"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do dispositivo alvo. A definição específica dos dados a serem enviados depende de regulamento futuro não presente no texto.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0048",
+        "tipo": "obrigacao_acessoria",
+        "descricao": "Encaminhamento de relatório e parecer conclusivo elaborado por auditoria independente credenciada na CVM e cadastrada no MCTIC, atestando a veracidade das informações.",
+        "aplicacao": "Empresas beneficiárias do crédito financeiro para PD&I em TIC",
+        "parametros": {
+          "orgao_destino": "Poder Executivo",
+          "tipo_documento": "relatório e parecer conclusivo",
+          "entidade_elaboradora": "auditoria independente",
+          "credenciamento_obrigatorio": "Comissão de Valores Mobiliários (CVM)",
+          "cadastro_obrigatorio": "Ministério da Ciência, Tecnologia, Inovações e Comunicações",
+          "finalidade_atestacao": "veracidade das informações prestadas"
+        },
+        "condicoes": [
+          {
+            "campo": "status_empresa",
+            "operador": "eq",
+            "valor": "beneficiaria_credito_financeiro_TIC"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par9.incII",
+            "hash_texto": "4b27deb88ad58eca97a798a8cb62240dd0b643df0ac1a6a728bdfb5e26190dbe",
+            "trecho_literal": "relatório e parecer conclusivo acerca dos demonstrativos referidos no inciso I do caput deste parágrafo, elaborados por auditoria independente, credenciada na Comissão de Valores Mobiliários (CVM) e cadastrada no Ministério da Ciência, Tecnologia, Inovações e Comunicações, que ateste a veracidade das informações prestadas."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do dispositivo alvo, definindo obrigação de entrega de documento com requisitos específicos de auditoria.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0049",
+        "tipo": "obrigacao_acessoria",
+        "descricao": "O cadastramento das entidades de auditoria independente e a análise do demonstrativo de cumprimento de obrigações devem obedecer ao regulamento editado pelo Ministro da Ciência, Tecnologia, Inovações e Comunicações.",
+        "aplicacao": "Empresas beneficiárias que realizam auditoria independente para fins de crédito financeiro em PD&I na Zona Franca de Manaus.",
+        "parametros": {
+          "orgao_emissor_regulamento": "Ministro de Estado da Ciência, Tecnologia, Inovações e Comunicações",
+          "objetivo_regulamento": "Cadastramento de entidades de auditoria e análise de demonstrativos"
+        },
+        "condicoes": [],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par9.incII.ala",
+            "hash_texto": "d0f8e46b9c57d8094fa93000fe643a02df7363b5083c12588e124b27de45400c",
+            "trecho_literal": "o cadastramento das entidades responsáveis pela auditoria independente e a análise do demonstrativo do cumprimento das obrigações da empresa beneficiária obedecerão ao regulamento a ser editado pelo Ministro de Estado da Ciência, Tecnologia, Inovações e Comunicações;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do dispositivo alvo, que estabelece uma obrigação procedimental sujeita a regulamentação futura.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0050",
+        "tipo": "reducao_tributaria",
+        "descricao": "Dedução integral do pagamento da auditoria independente do complemento de 2,7% do faturamento.",
+        "aplicacao": "Empresas beneficiárias que realizam o pagamento de auditoria independente conforme art. 11, parágrafo 9º, inciso II.",
+        "parametros": {
+          "percentual_complemento_base": "2.7",
+          "limite_percentual_deducao": "0.2",
+          "base_calculo_referencia": "faturamento_anual"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_despesa",
+            "operador": "eq",
+            "valor": "pagamento_auditoria_independente"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par9.incII.alc",
+            "hash_texto": "dfec807cc5c1cb1fd8cd17ea6ad874107d35d44d0374497138967db7a7af85ee",
+            "trecho_literal": "o pagamento da auditoria a que se refere o caput deste inciso poderá ser integralmente deduzido do complemento de 2,7% (dois inteiros e sete décimos por cento) do faturamento mencionado no caput deste artigo, e, neste caso, o valor não poderá exceder 0,2% (dois décimos por cento) do faturamento anual, calculado conforme o caput deste artigo;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do alínea que estabelece a dedução e seu teto percentual.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0051",
+        "tipo": "obrigacao_acessoria",
+        "descricao": "O parecer conclusivo elaborado por auditoria independente é obrigatório a partir do ano-calendário de 2017.",
+        "aplicacao": "Empresas beneficiárias que devem encaminhar relatório e parecer conclusivo conforme art. 11, parágrafo 9º, inciso II da Lei nº 8.248/1991.",
+        "parametros": {
+          "ano_inicio_obrigatoriedade": 2017,
+          "tipo_documento": "parecer_conclusivo",
+          "emissor": "auditoria_independente"
+        },
+        "condicoes": [
+          {
+            "campo": "ano_calendario",
+            "operador": "gte",
+            "valor": 2017
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par9.incII.ald",
+            "hash_texto": "266da00d4656a46d6a259a88cff9560741881feb193d28070db4fbc67c184cfd",
+            "trecho_literal": "o parecer conclusivo elaborado por auditoria independente será obrigatório a partir do ano-calendário de 2017."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do dispositivo alvo que estabelece a obrigatoriedade temporal de um documento específico.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0052",
+        "tipo": "prazo",
+        "descricao": "Prazo para encaminhamento dos demonstrativos de cumprimento",
+        "aplicacao": "Empresas beneficiárias que devem encaminhar os demonstrativos de cumprimento previstos no inciso I do parágrafo 9º do artigo 11.",
+        "parametros": {
+          "data_limite": "31/07",
+          "periodicidade": "anual"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_documento",
+            "operador": "eq",
+            "valor": "demonstrativo_cumprimento_art11_par9_incI"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par9.incII.ale",
+            "hash_texto": "ce82188255973ab0b1c621bddb6702c70c5539170b399820e67a35913477b788",
+            "trecho_literal": "os demonstrativos de cumprimento previstos no inciso I deste parágrafo serão encaminhados até 31 de julho de cada ano civil;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do dispositivo alvo que estabelece data limite específica para envio de documentos.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0053",
+        "tipo": "prazo",
+        "descricao": "Prazo para encaminhamento do relatório e parecer conclusivo de auditoria independente.",
+        "aplicacao": "Empresas beneficiárias que investem em PD&I no setor de TIC na Zona Franca de Manaus.",
+        "parametros": {
+          "data_limite_dia": 30,
+          "data_limite_mes": "setembro",
+          "periodicidade": "anual"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_documento",
+            "operador": "in",
+            "valor": [
+              "relatorio",
+              "parecer_conclusivo"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par9.incII.alf",
+            "hash_texto": "ed9a03f39fdc88f898c32fb4265ce167893c0bdb4d431f8b790e08a0039260c9",
+            "trecho_literal": "o relatório e o parecer previstos neste inciso serão encaminhados até 30 de setembro de cada ano civil;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do dispositivo alvo que estabelece data limite específica para cumprimento de obrigação acessória.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0054",
+        "tipo": "prazo",
+        "descricao": "Prorrogação dos prazos estabelecidos nas alíneas 'e' e 'f' do inciso II do parágrafo 9º do artigo 11 em hipótese de necessidade extraordinária.",
+        "aplicacao": "Empresas beneficiárias sujeitas aos prazos das alíneas 'e' e 'f' do inciso II do parágrafo 9º do artigo 11 da Lei nº 8.248/1991.",
+        "parametros": {
+          "condicao_gatilho": "necessidade extraordinária",
+          "autoridade_competente": "Ministério da Ciência, Tecnologia e Inovação",
+          "prazo_alvo_1": "alínea e",
+          "prazo_alvo_2": "alínea f"
+        },
+        "condicoes": [
+          {
+            "campo": "situacao",
+            "operador": "eq",
+            "valor": "necessidade extraordinária"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par9.incII.alg",
+            "hash_texto": "7a486bb47aa12f0dfedb720e356fd9339a670d42ade41dcfda1e35e25e1deea3",
+            "trecho_literal": "na hipótese de necessidade extraordinária, ato do Ministério da Ciência, Tecnologia e Inovação poderá prorrogar os prazos estabelecidos nas alíneas “e” e “f” deste inciso."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra condicional de prorrogação de prazo dependente de ato administrativo discricionário baseado em necessidade extraordinária.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0055",
+        "tipo": "obrigacao_acessoria",
+        "descricao": "O Ministério da Ciência, Tecnologia, Inovações e Comunicações deve divulgar anualmente o total de recursos aplicados por empresas beneficiárias em instituições credenciadas.",
+        "aplicacao": "Divulgação anual de dados de investimento em PD&I",
+        "parametros": {
+          "periodicidade": "anual",
+          "orgao_responsavel": "Ministério da Ciência, Tecnologia, Inovações e Comunicações",
+          "objeto_divulgacao": "total dos recursos financeiros aplicados"
+        },
+        "condicoes": [],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par12",
+            "hash_texto": "66dc3896459dbf9e73142bf06df26afbc03534f1eb1bd6ca06419c30476559e0",
+            "trecho_literal": "O Ministério da Ciência, Tecnologia, Inovações e Comunicações divulgará, anualmente, o total dos recursos financeiros aplicados pelas empresas beneficiárias nas instituições de pesquisa e desenvolvimento credenciadas, em cumprimento ao disposto no § 1º deste artigo."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do dispositivo alvo, caracterizando uma obrigação de divulgação por parte do órgão público.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0056",
+        "tipo": "obrigacao_acessoria",
+        "descricao": "Obrigatoriedade de divulgação periódica de informações relacionadas ao crédito financeiro para PD&I em TI.",
+        "aplicacao": "Pessoas jurídicas beneficiárias do crédito financeiro previsto no art. 4º da Lei nº 8.248/1991 que investem em atividades de pesquisa, desenvolvimento e inovação em tecnologias da informação e comunicação.",
+        "parametros": {
+          "periodicidade": "2 anos",
+          "tipo_divulgacao": "divulgação pública"
+        },
+        "condicoes": [],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par16",
+            "hash_texto": "fba89e29bfe5fc03880ce1e537c3a139b1252fb84e3f2fc9db7f906735c7319b",
+            "trecho_literal": "Serão divulgados a cada 2 (dois) anos: (Redação dada pela Lei nº 14.968, de 2024) Vigência"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "O dispositivo estabelece uma obrigação de divulgação periódica, mas não especifica o conteúdo exato da divulgação no texto fornecido. A regra foi extraída com base na periodicidade e na natureza da obrigação.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0057",
+        "tipo": "obrigacao_acessoria",
+        "descricao": "Elaboração de relatório com resultados econômicos e técnicos decorrentes das contrapartidas do cumprimento do processo produtivo básico.",
+        "aplicacao": "Ministério do Desenvolvimento, Indústria, Comércio e Serviços",
+        "parametros": {
+          "periodicidade": "2 anos",
+          "tema_relatorio": "resultados economicos e tecnicos"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_documento",
+            "operador": "eq",
+            "valor": "relatorio_resultados"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par16.incII",
+            "hash_texto": "427e6dd79fd13b57b3aebfbae1588472c2f9942c293f28348f70d07f5a706730",
+            "trecho_literal": "relatório com os resultados econômicos e técnicos decorrentes das contrapartidas do cumprimento do processo produtivo básico desta Lei, a ser elaborado pelo Ministério do Desenvolvimento, Indústria, Comércio e Serviços."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída de dispositivo que estabelece obrigação de elaboração de relatório por órgão específico.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0058",
+        "tipo": "base_calculo",
+        "descricao": "Inclusão das contribuições COFINS, PIS e Pasep na base de cálculo dos tributos aplicáveis às comercializações de bens de tecnologias da informação e comunicação.",
+        "aplicacao": "Tributos incidentes sobre as comercializações mencionadas no caput do artigo 11",
+        "parametros": {
+          "tributos_inclusos": "COFINS, PIS, Pasep"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_comercializacao",
+            "operador": "eq",
+            "valor": "bens_tecnologias_informacao_comunicacao"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par17",
+            "hash_texto": "e72b13503a2b00827b3de42c4083878f0e631e0d8000020e66039f5193c9d3ed",
+            "trecho_literal": "Nos tributos correspondentes às comercializações de que trata o caput deste artigo, incluem-se as Contribuições para o Financiamento da Seguridade Social - COFINS e para os Programas de Integração Social - PIS e de Formação do Patrimônio do Servidor Público - Pasep."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra define a composição da base tributária para fins de aplicação do benefício, especificando quais contribuições devem ser incluídas.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0059",
+        "tipo": "percentual_maximo",
+        "descricao": "O complemento de 2,7% do faturamento bruto no mercado interno pode ser aplicado em atividades de PD&I, observado o cumprimento das aplicações dos §§ 1º e 3º.",
+        "aplicacao": "Pessoas jurídicas beneficiárias que investem em tecnologias da informação e comunicação na Zona Franca de Manaus",
+        "parametros": {
+          "percentual_complemento": "2.7",
+          "base_calculo_referencia": "faturamento_bruto_mercado_interno"
+        },
+        "condicoes": [
+          {
+            "campo": "aplicacoes_previas",
+            "operador": "eq",
+            "valor": true
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par18",
+            "hash_texto": "96fc603afd70e68807dd8eb29076d5de0c26d969e8351f5d3b34716c08f9acdf",
+            "trecho_literal": "Observadas as aplicações previstas nos §§ 1º e 3º deste artigo, o complemento de 2,7% (dois inteiros e sete décimos por cento) do faturamento mencionado no caput deste artigo poderá ser aplicado como segue:"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída com base no dispositivo alvo, que estabelece um percentual complementar de investimento em PD&I condicionado ao cumprimento de outras aplicações legais.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0060",
+        "tipo": "distribuicao",
+        "descricao": "Aplicação de recursos financeiros em programa de apoio ao desenvolvimento do setor de tecnologia da informação, limitada a 2/3 do complemento de faturamento.",
+        "aplicacao": "Complemento de 2,7% do faturamento bruto no mercado interno referente a bens de tecnologias da informação e comunicação.",
+        "parametros": {
+          "destino": "programa de apoio ao desenvolvimento do setor de tecnologia da informação",
+          "forma": "recursos financeiros",
+          "limite_fracao": "0.6666666666666666",
+          "base_referencia": "complemento de 2,7% do faturamento"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_investimento",
+            "operador": "eq",
+            "valor": "programa_apoio_desenvolvimento_tecnologia"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par18.incI",
+            "hash_texto": "193f61ba2e13ff79d8b992855b8d2dca308633e62ae4bfb4c085fd5f27f45151",
+            "trecho_literal": "sob a forma de recursos financeiros em programa de apoio ao desenvolvimento do setor de tecnologia da informação, conforme regulamento a ser editado pelo Ministro de Estado da Ciência, Tecnologia, Inovações e Comunicações, em até 2/3 (dois terços) deste complemento;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do inciso I do parágrafo 18 do artigo 11, definindo limite de distribuição para um tipo específico de investimento.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0061",
+        "tipo": "distribuicao",
+        "descricao": "Permite a aplicação do complemento de 2,7% do faturamento em fundos de investimentos ou instrumentos autorizados pela CVM para capitalização de empresas de base tecnológica, bem como em programas governamentais de apoio a tais empresas.",
+        "aplicacao": "Complemento de 2,7% do faturamento bruto no mercado interno referente a bens de TIC",
+        "parametros": {
+          "percentual_complemento": "2.7",
+          "destino_fundos": "capitalizacao_empresas_base_tecnologica",
+          "destino_programa_gov": "apoio_empresas_base_tecnologica",
+          "autoridade_reguladora": "CVM",
+          "orgao_emissor_regramento": "Ministro de Estado da Ciência, Tecnologia, Inovações e Comunicações"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_investimento",
+            "operador": "in",
+            "valor": [
+              "fundos_investimentos_cvm",
+              "programa_governamental_apoio"
+            ]
+          },
+          {
+            "campo": "destino_final",
+            "operador": "eq",
+            "valor": "empresas_base_tecnologica"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par18.incII",
+            "hash_texto": "327f25976f76f3f2fd6ac75927857a90993d13cb82f6fde6249159cf0d1aaddf",
+            "trecho_literal": "sob a forma de aplicação em fundos de investimentos ou outros instrumentos autorizados pela CVM que se destinem à capitalização de empresas de base tecnológica e sob a forma de aplicação em programa governamental que se destine ao apoio a empresas de base tecnológica, conforme regulamento a ser editado pelo Ministro de Estado da Ciência, Tecnologia, Inovações e Comunicações;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída do inciso II do parágrafo 18 do artigo 11, que define modalidades de aplicação do complemento percentual mencionado no caput e §1º.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0062",
+        "tipo": "distribuicao",
+        "descricao": "Aplicação do complemento de 2,7% do faturamento em programas e projetos de interesse nacional nas áreas de TIC considerados prioritários.",
+        "aplicacao": "Beneficiárias que optarem por aplicar o complemento de 2,7% do faturamento bruto no mercado interno (definido no caput do art. 11) conforme as regras do § 18.",
+        "parametros": {
+          "percentual_complemento": "2.7",
+          "area_foco": "tecnologias da informação e comunicação",
+          "criterio_prioridade": "considerados prioritários pelo comitê do § 19",
+          "autoridade_reguladora": "Ministro de Estado da Ciência, Tecnologia, Inovações e Comunicações"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_investimento",
+            "operador": "eq",
+            "valor": "programas_e_projetos_interesse_nacional"
+          },
+          {
+            "campo": "area_atuacao",
+            "operador": "in",
+            "valor": [
+              "tecnologias da informação e comunicação"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par18.incIII",
+            "hash_texto": "f3c4fc6ab49a18f72336b0a72d6f30c5e0cc6970465d9ab81c58c44f3e76fe0a",
+            "trecho_literal": "sob a forma de aplicação em programas e projetos de interesse nacional nas áreas de tecnologias da informação e comunicação considerados prioritários pelo comitê de que trata o § 19 deste artigo, conforme regulamento a ser editado pelo Ministro de Estado da Ciência, Tecnologia, Inovações e Comunicações;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra depende do contexto do § 18 (complemento de 2,7%) e da definição do comitê no § 19 para aplicação efetiva.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0063",
+        "tipo": "elegibilidade",
+        "descricao": "Elegibilidade para aplicação do complemento de 2,7% do faturamento em organizações sociais qualificadas.",
+        "aplicacao": "Aplica-se ao complemento de 2,7% do faturamento bruto no mercado interno de bens de TIC, destinado a investimentos em PD&I.",
+        "parametros": {
+          "tipo_beneficiario": "organizacao_social",
+          "lei_qualificacao": "Lei nº 9.637/1998",
+          "orgao_gestor": "Ministério da Ciência, Tecnologia, Inovações e Comunicações",
+          "area_atuacao": "tecnologias da informacao e comunicacao"
+        },
+        "condicoes": [
+          {
+            "campo": "qualificacao_legal",
+            "operador": "eq",
+            "valor": "Lei nº 9.637/1998"
+          },
+          {
+            "campo": "contrato_gestao",
+            "operador": "eq",
+            "valor": "Ministério da Ciência, Tecnologia, Inovações e Comunicações"
+          },
+          {
+            "campo": "area_projeto",
+            "operador": "in",
+            "valor": [
+              "tecnologias da informacao e comunicacao"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par18.incIV",
+            "hash_texto": "f38834b4928e1c5005c4ee92609188021032b051665acd052a900ba41b793520",
+            "trecho_literal": "em organizações sociais, qualificadas conforme a Lei nº 9.637, de 15 de maio de 1998, que mantenham contrato de gestão com o Ministério da Ciência, Tecnologia, Inovações e Comunicações e que promovam e incentivem a realização de projetos de pesquisa, desenvolvimento e inovação nas áreas de tecnologias da informação e comunicação"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída do inciso IV que define os requisitos de elegibilidade para o beneficiário (organização social) dentro da alíquota complementar de 2,7%.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0064",
+        "tipo": "percentual_maximo",
+        "descricao": "Os convênios podem contemplar até 20% do montante a ser gasto em cada projeto para cobertura de despesas operacionais, administrativas e constituição de reserva.",
+        "aplicacao": "Convênios referidos nos incisos I e II do § 1º do art. 11 da Lei nº 8.248/1991, destinados a ICTs credenciadas pelo comitê do § 19.",
+        "parametros": {
+          "percentual_maximo": "20.0",
+          "base_calculo_descricao": "montante a ser gasto em cada projeto",
+          "finalidade_despesa": "cobertura de despesas operacionais e administrativas e constituição de reserva para P&D&I"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_convênio",
+            "operador": "in",
+            "valor": [
+              "inciso_I_art11_par1",
+              "inciso_II_art11_par1"
+            ]
+          },
+          {
+            "campo": "credenciamento_ict",
+            "operador": "eq",
+            "valor": true
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par20",
+            "hash_texto": "7c773bfd6de0b8bb8651c077fcf5ef9ce8f21da2cd7cdf5e83459e506d79a559",
+            "trecho_literal": "Os convênios referidos nos incisos I e II do § 1º deste artigo poderão contemplar percentual de até 20% (vinte por cento) do montante a ser gasto em cada projeto, para fins de cobertura de despesas operacionais e administrativas decorrentes da execução dos convênios pelas ICTs credenciadas pelo comitê de que trata o § 19 deste artigo e para a constituição de reserva a ser por elas utilizada em pesquisa, desenvolvimento e inovação do setor de tecnologias da informação e comunicação, conforme regulamento a ser editado pelo Ministério da Ciência, Tecnologia e Inovação."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do dispositivo alvo. A aplicação depende de regulamento futuro para detalhes operacionais, mas o limite percentual é explícito.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0065",
+        "tipo": "reducao_tributaria",
+        "descricao": "Desoneração da responsabilidade quanto à efetiva utilização dos recursos em programas e projetos de interesse nacional nas áreas de TIC prioritários.",
+        "aplicacao": "Empresas beneficiárias que aplicarem recursos conforme os incisos III e IV do § 1º e III e IV do § 18 do art. 11, atendendo aos percentuais da Lei e ao regulamento do Ministro da Ciência, Tecnologia, Inovações e Comunicações.",
+        "parametros": {
+          "area_foco": "tecnologias da informação e comunicação",
+          "tipo_projetos": "interesse nacional prioritários"
+        },
+        "condicoes": [
+          {
+            "campo": "aplicacao_recursos",
+            "operador": "in",
+            "valor": [
+              "art11.paragrafo1.incisoIII",
+              "art11.paragrafo1.incisoIV",
+              "art11.paragrafo18.incisoIII",
+              "art11.paragrafo18.incisoIV"
+            ]
+          },
+          {
+            "campo": "percentual_aplicado",
+            "operador": "eq",
+            "valor": "conforme_lei"
+          },
+          {
+            "campo": "conformidade_regulamento",
+            "operador": "eq",
+            "valor": true
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par24",
+            "hash_texto": "3532f72c7e582cb89408d048798a8ee1856b7a3df07c53cb941ae5478392db42",
+            "trecho_literal": "A aplicação de recursos na forma dos incisos III e IV do § 1º e III e IV do § 18 deste artigo, atendidos os percentuais desta Lei, e em conformidade com o regulamento a ser editado pelo Ministro de Estado da Ciência, Tecnologia, Inovações e Comunicações, desonera as empresas beneficiárias de sua responsabilidade quanto à efetiva utilização dos recursos nos programas e projetos de interesse nacional nas áreas de tecnologias da informação e comunicação considerados prioritários."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do dispositivo alvo, condicionada ao cumprimento de incisos específicos e regulamento ministerial.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0066",
+        "tipo": "percentual_maximo",
+        "descricao": "Limita a 80% dos recursos o valor que pode ser destinado a convênio com uma única ICT privada.",
+        "aplicacao": "A partir de 1º de janeiro de 2020, para destinação de recursos em convênios com Instituições Científicas e Tecnológicas (ICT) privadas.",
+        "parametros": {
+          "percentual_maximo": "80.0",
+          "data_inicio_vigencia": "2020-01-01",
+          "tipo_beneficiario": "ICT privada única"
+        },
+        "condicoes": [
+          {
+            "campo": "data_evento",
+            "operador": "gte",
+            "valor": "2020-01-01"
+          },
+          {
+            "campo": "tipo_destinacao",
+            "operador": "eq",
+            "valor": "convênio_ict_privada_unica"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par25.incI",
+            "hash_texto": "7bf9695b23484510bff6de2015257ea6891db1a0253d7456c245cb660e85c929",
+            "trecho_literal": "a partir de 1º de janeiro de 2020, no máximo 80% (oitenta por cento) dos recursos poderão ser destinados a convênio com uma única ICT privada;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do texto legal indicando limite percentual e data de vigência.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0067",
+        "tipo": "percentual_maximo",
+        "descricao": "Limite máximo de 70% dos recursos para convênio com uma única ICT privada a partir de 1º de janeiro de 2021.",
+        "aplicacao": "Destinação de recursos em convênios com Instituições Científicas e Tecnológicas (ICT) privadas na Zona Franca de Manaus.",
+        "parametros": {
+          "percentual_maximo": 70,
+          "data_inicio_vigencia": "2021-01-01",
+          "tipo_destinatario": "ICT privada única"
+        },
+        "condicoes": [
+          {
+            "campo": "data_referencia",
+            "operador": "gte",
+            "valor": "2021-01-01"
+          },
+          {
+            "campo": "tipo_destinatario",
+            "operador": "eq",
+            "valor": "ICT privada única"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par25.incII",
+            "hash_texto": "a43019822e723ed52b2f3eb6ff7c4b11a9760ea40f50b251ef90b4733b7e7ec5",
+            "trecho_literal": "a partir de 1º de janeiro de 2021, no máximo 70% (setenta por cento) dos recursos poderão ser destinados a convênio com uma única ICT privada;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do texto legal, considerando a data de vigência e o limite percentual explícito.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0068",
+        "tipo": "percentual_maximo",
+        "descricao": "Limite máximo de 60% dos recursos para convênio com uma única ICT privada a partir de 1º de janeiro de 2022.",
+        "aplicacao": "Destinação de recursos em convênios com Instituições Científicas e Tecnológicas (ICT) privadas na Zona Franca de Manaus.",
+        "parametros": {
+          "percentual_maximo": 60,
+          "data_inicio_vigencia": "2022-01-01",
+          "tipo_destinatario": "ICT privada única"
+        },
+        "condicoes": [
+          {
+            "campo": "data_referencia",
+            "operador": "gte",
+            "valor": "2022-01-01"
+          },
+          {
+            "campo": "tipo_destinatario",
+            "operador": "eq",
+            "valor": "ICT privada única"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par25.incIII",
+            "hash_texto": "4b9432ba6692873d31721cf3a0168c4a099a8c492d2234201c5428d977dcff70",
+            "trecho_literal": "a partir de 1º de janeiro de 2022, no máximo 60% (sessenta por cento) dos recursos poderão ser destinados a convênio com uma única ICT privada;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do texto legal com data de vigência e percentual explícito.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0069",
+        "tipo": "percentual_maximo",
+        "descricao": "Limita a 50% dos recursos o valor destinado a convênio com uma única ICT privada.",
+        "aplicacao": "A partir de 1º de janeiro de 2023, para destinação de recursos em convênios com Instituições Científicas e Tecnológicas (ICT) privadas.",
+        "parametros": {
+          "percentual_maximo": "50.0",
+          "data_inicio_vigencia": "2023-01-01",
+          "tipo_destinatario": "ICT privada única"
+        },
+        "condicoes": [
+          {
+            "campo": "data_referencia",
+            "operador": "gte",
+            "valor": "2023-01-01"
+          },
+          {
+            "campo": "tipo_destinatario",
+            "operador": "eq",
+            "valor": "ICT privada única"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par25.incIV",
+            "hash_texto": "dbc6f55859f596da61ac48b62df9761f7edd7fa190a3ef0441f49649fd7f5d81",
+            "trecho_literal": "a partir de 1º de janeiro de 2023, no máximo 50% (cinquenta por cento) dos recursos poderão ser destinados a convênio com uma única ICT privada; e"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do texto legal, considerando a data de vigência e o limite percentual explícito.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0070",
+        "tipo": "percentual_minimo",
+        "descricao": "Aplicação do percentual previsto no caput do parágrafo a partir de 1º de janeiro de 2024.",
+        "aplicacao": "Zona Franca de Manaus - Empresas beneficiárias da Lei nº 8.248/1991",
+        "parametros": {
+          "data_inicio_vigencia": "2024-01-01",
+          "referencia_percentual": "caput_do_paragrafo"
+        },
+        "condicoes": [
+          {
+            "campo": "data_evento",
+            "operador": "gte",
+            "valor": "2024-01-01"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par25.incV",
+            "hash_texto": "cd1cff80126afc7b7b035a47162434f4a50d1a7c103f1104c3fc5ff9ed2c110a",
+            "trecho_literal": "a partir de 1º de janeiro de 2024, aplica-se o percentual previsto no caput deste parágrafo."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "A regra define a data de início da aplicação de um percentual referenciado em outro dispositivo (caput), sem especificar o valor numérico direto neste trecho.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0071",
+        "tipo": "percentual_maximo",
+        "descricao": "Os gastos com obras civis e infraestrutura física de laboratórios de P&D&I em ICTs não podem exceder 20% do total de investimentos em ICTs para serem enquadrados como dispêndios elegíveis.",
+        "aplicacao": "Cálculo do limite máximo de despesas com infraestrutura física consideradas como investimento em P&D&I no setor de tecnologias da informação e comunicação.",
+        "parametros": {
+          "limite_percentual": "20.0",
+          "base_referencia": "total_investimentos_icts",
+          "tipo_despesa": "obras_civis_e_infraestrutura_fisica_laboratorios"
+        },
+        "condicoes": [
+          {
+            "campo": "setor_atividade",
+            "operador": "eq",
+            "valor": "tecnologias_da_informacao_e_comunicacao"
+          },
+          {
+            "campo": "natureza_gasto",
+            "operador": "in",
+            "valor": [
+              "obras_civis",
+              "aquisicao_infraestrutura",
+              "implantacao_infraestrutura",
+              "ampliacao_infraestrutura",
+              "modernizacao_infraestrutura"
+            ]
+          },
+          {
+            "campo": "vinculacao_projeto",
+            "operador": "eq",
+            "valor": true
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par26",
+            "hash_texto": "f0265619e7d52d405306fe29be4715649ceaafb0a6d9e75c48e219d1eddda14f",
+            "trecho_literal": "desde que esses gastos não excedam a 20% (vinte por cento) do total de investimentos em ICTs."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente da cláusula limitativa do parágrafo 26º do artigo 11.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0072",
+        "tipo": "base_calculo",
+        "descricao": "Exclui da base de cálculo dos investimentos em PD&I o faturamento bruto realizado ao amparo do crédito financeiro previsto na Lei.",
+        "aplicacao": "Cálculo da base de investimento para geração de crédito financeiro no âmbito da Zona Franca de Manaus.",
+        "parametros": {
+          "exclusao_faturamento_amparo_credito": true
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_faturamento",
+            "operador": "eq",
+            "valor": "faturamento_baixo_amparo_credito"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art11.par29",
+            "hash_texto": "5726cf51e9699f11df5e8a330e8d8063978572b33d23c23dd65d6e5918273ac2",
+            "trecho_literal": "Para fins de geração do crédito financeiro previsto nesta Lei, não integra a base de cálculo dos investimentos em pesquisa, desenvolvimento e inovação o faturamento bruto realizado ao amparo"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída diretamente do parágrafo que define exclusão específica da base de cálculo.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0073",
+        "tipo": "elegibilidade",
+        "descricao": "A doação de bens e serviços de tecnologias da informação e comunicação não é considerada atividade de pesquisa e desenvolvimento para fins desta Lei.",
+        "aplicacao": "Exclusão de atividades elegíveis como P&D",
+        "parametros": {
+          "atividade_excluida": "doação de bens e serviços de tecnologias da informação e comunicação"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_atividade",
+            "operador": "eq",
+            "valor": "doacao_bens_servicos_tic"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art12.caput",
+            "hash_texto": "71709608345347266d16e5e48e024ce0ef41ed574aa2446cd2047d3ad587d449",
+            "trecho_literal": "Para os fins desta Lei, não se considera como atividade de pesquisa e desenvolvimento a doação de bens e serviços de tecnologias da informação e comunicação."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra de exclusão explícita baseada na redação dada pela Lei nº 13.674/2018.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0074",
+        "tipo": "elegibilidade",
+        "descricao": "Exclusão da aplicação da Lei para mercadorias dos segmentos de áudio, áudio e vídeo, e lazer e entretenimento, mesmo que incorporem tecnologia digital.",
+        "aplicacao": "Inabilita o benefício fiscal para produtos classificados nos segmentos listados no dispositivo.",
+        "parametros": {
+          "segmentos_excluidos": "áudio; áudio e vídeo; lazer e entretenimento",
+          "inclusao_tecnologia_digital": true,
+          "base_nomenclatura": "Sistema Harmonizado de Designação e Codificação de Mercadorias - SH"
+        },
+        "condicoes": [
+          {
+            "campo": "segmento_mercadoria",
+            "operador": "in",
+            "valor": [
+              "áudio",
+              "áudio e vídeo",
+              "lazer e entretenimento"
+            ]
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art16a.par1",
+            "hash_texto": "6b8629c9c33cc2beb8c9d0c9253da35bf26f93a6959d2470f3cdbb5a0190bf11",
+            "trecho_literal": "O disposto nesta Lei não se aplica às mercadorias dos segmentos de áudio; áudio e vídeo; e lazer e entretenimento, ainda que incorporem tecnologia digital, incluindo os constantes da seguinte relação, que poderá ser ampliada em decorrência de inovações tecnológicas, elaborada conforme nomenclatura do Sistema Harmonizado de Designação e Codificação de Mercadorias - SH"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra de exclusão explícita baseada na classificação da mercadoria.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0075",
+        "tipo": "elegibilidade",
+        "descricao": "Exclusão da aplicação dos benefícios da Lei para mercadorias do segmento de áudio, especificamente toca-discos, eletrofones, toca-fitas e outros aparelhos de reprodução de som sem dispositivo de gravação da posição 8519.",
+        "aplicacao": "Zona Franca de Manaus - Lei nº 8.248/1991",
+        "parametros": {
+          "segmento": "áudio",
+          "posicao_sh": "8519",
+          "excecao_gravacao": true
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_mercadoria",
+            "operador": "in",
+            "valor": [
+              "toca-discos",
+              "eletrofones",
+              "toca-fitas",
+              "aparelhos de reprodução de som sem gravação"
+            ]
+          },
+          {
+            "campo": "posicao_sh",
+            "operador": "eq",
+            "valor": "8519"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art16a.par1.incI",
+            "hash_texto": "63e3576c5a3122c7724c4277bcac4cf8cf76f52a4783f03e9332ebf5ee2f9ace",
+            "trecho_literal": "toca-discos, eletrofones, toca-fitas (leitores de cassetes) e outros aparelhos de reprodução de som, sem dispositivo de gravação de som, da posição 8519;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra derivada de lista excludente no parágrafo que define inaplicabilidade para segmentos específicos.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0076",
+        "tipo": "elegibilidade",
+        "descricao": "Exclusão da aplicação dos benefícios da Lei para aparelhos videofônicos de gravação ou reprodução, mesmo com receptor de sinais, da posição 8521 do SH.",
+        "aplicacao": "Mercadorias classificadas na posição 8521 do Sistema Harmonizado que sejam aparelhos videofônicos de gravação ou reprodução.",
+        "parametros": {
+          "posicao_sh": "8521",
+          "tipo_mercadoria": "aparelhos videofônicos de gravação ou de reprodução"
+        },
+        "condicoes": [
+          {
+            "campo": "classificacao_sh",
+            "operador": "eq",
+            "valor": "8521"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art16a.par1.incIII",
+            "hash_texto": "ce3299ccb9ef4dc468bcff8bd105221c5cbb55023b0590109c7c8574a147c072",
+            "trecho_literal": "aparelhos videofônicos de gravação ou de reprodução, mesmo incorporando um receptor de sinais videofônicos, da posição 8521;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída de lista excludente (inciso III do parágrafo único do art. 16-A) que define mercadorias não elegíveis para os benefícios da Lei.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0077",
+        "tipo": "elegibilidade",
+        "descricao": "Exclusão de câmeras de vídeo de imagens fixas e camcorders da posição 8525 do conceito de bens e serviços de tecnologias da informação e comunicação para fins da Lei.",
+        "aplicacao": "Determina que mercadorias específicas não se enquadram na definição de TI/IC, impedindo a aplicação dos benefícios associados a essa categoria.",
+        "parametros": {
+          "posicao_sh": "8525",
+          "tipo_mercadoria": "câmeras de vídeo de imagens fixas e outras câmeras de vídeo (camcorders)"
+        },
+        "condicoes": [
+          {
+            "campo": "categoria_mercadoria",
+            "operador": "eq",
+            "valor": "TI/IC"
+          },
+          {
+            "campo": "posicao_sh",
+            "operador": "eq",
+            "valor": "8525"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art16a.par1.incVII",
+            "hash_texto": "a7862ef1678cc62e36e3c56c545994f0ebd779aec5badc541ed43d84374a0221",
+            "trecho_literal": "câmeras de vídeo de imagens fixas e outras câmeras de vídeo (camcorders), da posição 8525;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída como item de lista de exclusão (inciso) que depende do contexto do parágrafo anterior para estabelecer a inaplicabilidade da lei.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0078",
+        "tipo": "elegibilidade",
+        "descricao": "Exclusão da definição de bens e serviços de tecnologias da informação e comunicação para aparelhos receptores de radiotelefonia, radiotelegrafia ou radiodifusão (posição 8527), exceto receptores pessoais de radiomensagem.",
+        "aplicacao": "Determina que os produtos listados não se enquadram nos benefícios da Lei nº 8.248/1991 relativos a TIC.",
+        "parametros": {
+          "posicao_sh": "8527",
+          "excecao": "receptores pessoais de radiomensagem"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_produto",
+            "operador": "in",
+            "valor": [
+              "aparelhos receptores para radiotelefonia",
+              "radiotelegrafia",
+              "radiodifusão"
+            ]
+          },
+          {
+            "campo": "posicao_sh",
+            "operador": "eq",
+            "valor": "8527"
+          },
+          {
+            "campo": "excecao_radiomensagem",
+            "operador": "neq",
+            "valor": true
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art16a.par1.incVIII",
+            "hash_texto": "91116242f6aae61e7edcce43b77ebcca0226c8af2e69902d399476ddd8fd04e3",
+            "trecho_literal": "aparelhos receptores para radiotelefonia, radiotelegrafia, ou radiodifusão, mesmo combinados, num mesmo gabinete ou invólucro, com aparelho de gravação ou de reprodução de som, ou com relógio, da posição 8527, exceto receptores pessoais de radiomensagem;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída de um item de lista de exclusão (inciso) que depende do contexto do parágrafo anterior para estabelecer a inaplicabilidade da lei.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0079",
+        "tipo": "elegibilidade",
+        "descricao": "Exclusão de câmeras e projetores cinematográficos da definição de bens e serviços de tecnologias da informação e comunicação para fins de benefícios fiscais na Zona Franca de Manaus.",
+        "aplicacao": "Determina que câmeras e projetores cinematográficos, mesmo com aparelhos de gravação ou reprodução de som incorporados (posição 9007 do SH), não se enquadram nos benefícios da Lei nº 8.248/1991.",
+        "parametros": {
+          "codigo_sh_referencia": "9007",
+          "segmento_excluido": "audio_video_lazer_entretenimento"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_mercadoria",
+            "operador": "eq",
+            "valor": "cameras_e_projetores_cinematograficos"
+          },
+          {
+            "campo": "posicao_sh",
+            "operador": "eq",
+            "valor": "9007"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art16a.par1.incXIII",
+            "hash_texto": "8f9b7133150b774b04bc5cefb658b37fc2c33f67ab8b166fe49f0ce503c97774",
+            "trecho_literal": "câmeras e projetores cinematográficos, mesmo com aparelhos de gravação ou de reprodução de som incorporados, da posição 9007;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída de um inciso que lista exceções à definição de TI/IC no contexto da Lei da Zona Franca de Manaus.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0080",
+        "tipo": "elegibilidade",
+        "descricao": "Exclusão da aplicação dos benefícios da Lei para aparelhos de projeção fixa e aparelhos fotográficos, de ampliação ou de redução (posição 9008).",
+        "aplicacao": "Mercadorias que se enquadrem na descrição do inciso XIV do parágrafo 1º do artigo 16-A.",
+        "parametros": {
+          "segmento_excluido": "audio_video_lazer_entretenimento",
+          "posicao_sh": "9008"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_mercadoria",
+            "operador": "in",
+            "valor": [
+              "aparelhos de projeção fixa",
+              "aparelhos fotográficos",
+              "aparelhos de ampliação",
+              "aparelhos de redução"
+            ]
+          },
+          {
+            "campo": "posicao_sh",
+            "operador": "eq",
+            "valor": "9008"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art16a.par1.incXIV",
+            "hash_texto": "6685cba29a04ce88e83a18841a4a6703a1cbe8afd427c49aa2935cb84d641b4c",
+            "trecho_literal": "aparelhos de projeção fixa; aparelhos fotográficos, de ampliação ou de redução, da posição 9008;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída baseada na lista excludente do parágrafo 1º do art. 16-A, que define mercadorias não elegíveis para os benefícios da Lei.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0081",
+        "tipo": "elegibilidade",
+        "descricao": "Exclusão da aplicação dos benefícios da Lei para aparelhos de fotocópia e termocópia da posição 9009.",
+        "aplicacao": "Mercadorias enquadradas na descrição do inciso XV do parágrafo 1º do artigo 16-A da Lei nº 8.248/1991 não são consideradas bens de tecnologias da informação e comunicação para fins de concessão de incentivos fiscais.",
+        "parametros": {
+          "posicao_sh": "9009",
+          "tipo_mercadoria": "aparelhos de fotocópia ou termocópia"
+        },
+        "condicoes": [
+          {
+            "campo": "nomenclatura_sh",
+            "operador": "eq",
+            "valor": "9009"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art16a.par1.incXV",
+            "hash_texto": "d61926edc24ba6a10888c45610376b0b207a8cf98da44fa06f1054efd133d31e",
+            "trecho_literal": "aparelhos de fotocópia, por sistema óptico ou por contato, e aparelhos de termocópia, da posição 9009;"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída de lista excludente (inciso) que define ineligibilidade para benefícios fiscais.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0082",
+        "tipo": "elegibilidade",
+        "descricao": "Exclusão da definição de bens e serviços de tecnologias da informação e comunicação para aparelhos de relojoaria e suas partes do capítulo 91.",
+        "aplicacao": "Determina que os aparelhos de relojoaria e suas partes, classificados no capítulo 91 do Sistema Harmonizado, não se enquadram na definição de bens e serviços de TIC para fins da Lei nº 8.248/1991, impedindo a aplicação dos benefícios associados.",
+        "parametros": {
+          "capitulo_sh": "91",
+          "categoria_excluida": "aparelhos de relojoaria e suas partes"
+        },
+        "condicoes": [
+          {
+            "campo": "classificacao_mercadoria",
+            "operador": "eq",
+            "valor": "capitulo_91"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art16a.par1.incXVI",
+            "hash_texto": "a500d1f8d9fb753c5b15275c99885986c1e73624c8c50f3fb8f53634a4d6a9a3",
+            "trecho_literal": "aparelhos de relojoaria e suas partes, do capítulo 91."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída de um item de lista de exclusão (inciso XVI) que opera em conjunto com o parágrafo anterior para definir a inaplicabilidade da lei a certos segmentos.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0083",
+        "tipo": "elegibilidade",
+        "descricao": "Inclusão de unidades de saída por vídeo (monitores) da subposição NCM 8471.60, próprias para operar com máquinas, equipamentos ou dispositivos de tecnologias da informação e comunicação, no gozo dos benefícios da Lei.",
+        "aplicacao": "Produtos destinados à Zona Franca de Manaus que se enquadrem na descrição técnica e fiscal especificada.",
+        "parametros": {
+          "ncm_subposicao": "8471.60",
+          "tipo_produto": "unidades de saída por vídeo (monitores)",
+          "requisito_operacional": "próprias para operar com máquinas, equipamentos ou dispositivos do inciso II do caput"
+        },
+        "condicoes": [
+          {
+            "campo": "ncm_subposicao",
+            "operador": "eq",
+            "valor": "8471.60"
+          },
+          {
+            "campo": "tipo_produto",
+            "operador": "in",
+            "valor": [
+              "unidades de saída por vídeo",
+              "monitores"
+            ]
+          },
+          {
+            "campo": "compatibilidade_tecnologica",
+            "operador": "eq",
+            "valor": true
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art16a.par2.incII",
+            "hash_texto": "2cbed7defdb4f747b42e668e86677e8d8658084ab95151fd7dcda7341ab656b8",
+            "trecho_literal": "unidades de saída por vídeo (monitores), da subposição NCM 8471.60, próprias para operar com máquinas, equipamentos ou dispositivos a que se refere o inciso II do caput deste artigo."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída de um item de lista que define elegibilidade específica para benefícios fiscais na ZFM, dependendo da definição de TI no caput do mesmo artigo.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0084",
+        "tipo": "obrigacao_acessoria",
+        "descricao": "O Poder Executivo deve adotar medidas para assegurar condições de equilíbrio competitivo, podendo fixar cotas regionais na avaliação do impacto na produção de monitores incentivados.",
+        "aplicacao": "Avaliação de impacto na produção de unidades de saída por vídeo (monitores) incentivadas nas leis 8.248/1991, 8.387/1991 e Decreto-Lei 288/1967, subposição NCM 8471.60.",
+        "parametros": {
+          "produto_alvo": "unidades de saída por vídeo (monitores)",
+          "ncm_subposicao": "8471.60",
+          "medida_possivel": "fixacao_de_cotas_regionais"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_produto",
+            "operador": "eq",
+            "valor": "monitor"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art16a.par3",
+            "hash_texto": "46e54f821c98ab35ece46b1d63aab9aca148531b5b0eac49491b31a61d24ae4d",
+            "trecho_literal": "O Poder Executivo adotará medidas para assegurar as condições previstas neste artigo, inclusive, se necessário, fixando cotas regionais para garantir o equilíbrio competitivo entre as diversas regiões do País, consubstanciadas na avaliação do impacto na produção de unidades de saída por vídeo (monitores), incentivados na forma desta Lei, da Lei no 8.387, de 30 de dezembro de 1991, e do Decreto-Lei no 288, de 28 de fevereiro de 1967, da subposição NCM 8471.60"
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.95,
+      "observacao_extrator": "Regra extraída descreve uma obrigação do Poder Executivo com parâmetros específicos de produto e NCM.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    },
+    {
+      "regra": {
+        "regra_id": "A-0085",
+        "tipo": "elegibilidade",
+        "descricao": "Consideram-se bens de tecnologias da informação e comunicação os aparelhos telefônicos por fio, conjugados ou não com aparelho telefônico sem fio, que incorporem controle por técnicas digitais.",
+        "aplicacao": "Classificação de bens para fins de benefícios fiscais na Zona Franca de Manaus",
+        "parametros": {
+          "categoria_bem": "tecnologia da informacao e comunicacao",
+          "tipo_aparelho": "telefonicos por fio",
+          "permite_conjugacao_sem_fio": true,
+          "requisito_tecnico": "controle por tecnicas digitais"
+        },
+        "condicoes": [
+          {
+            "campo": "tipo_bem",
+            "operador": "eq",
+            "valor": "aparelho telefonico por fio"
+          },
+          {
+            "campo": "tecnologia_controle",
+            "operador": "eq",
+            "valor": "digital"
+          }
+        ],
+        "fundamento": [
+          {
+            "norma_id": "LEI-8248-1991",
+            "caminho": "art16a.par4",
+            "hash_texto": "fe9873f584996a800c651bd576aeb51e975f8d1fb44bff33fd180a7d0883d71f",
+            "trecho_literal": "Para os fins desta Lei, os aparelhos telefônicos por fio, conjugados ou não com aparelho telefônico sem fio, que incorporem controle por técnicas digitais, serão considerados bens de tecnologias da informação e comunicação."
+          }
+        ],
+        "vigencia_inicio": null,
+        "vigencia_fim": null,
+        "precedencia": 1,
+        "categoria": "informatica",
+        "subcategoria": null
+      },
+      "confianca_extrator": 0.98,
+      "observacao_extrator": "Regra extraída diretamente do parágrafo que define a elegibilidade de um tipo específico de bem como TIC.",
+      "falhas_deterministicas": [],
+      "julgamento": null,
+      "revisao_humana": null,
+      "historico": [],
+      "modelo_extrator": "qwen3.5:27b",
+      "modelo_validador": null,
+      "motivo_encerramento": "sem_validador"
+    }
+  ],
+  "ablacao": {
+    "config": "A",
+    "rotulo": "zero-shot",
+    "exemplos": false,
+    "skills": false,
+    "verificacoes": false,
+    "validador": false,
+    "max_iteracoes": 1,
+    "extrator": "qwen35-27b",
+    "modelo_extrator": "qwen3.5:27b",
+    "modelo_validador": null,
+    "carga_segundos": 52.7,
+    "medidas": {
+      "dispositivos": 132,
+      "dispositivos_com_regra": 83,
+      "regras": 85,
+      "itens_propostos": 97,
+      "descartadas_esquema": 12,
+      "respostas_vazias": 38,
+      "erros_modelo": 0,
+      "campos_invalidos": {
+        "regra.parametros.critérios.decimal": 1,
+        "regra.parametros.critérios.str": 1,
+        "regra.parametros.critérios.int": 1,
+        "regra.parametros.critérios.bool": 1,
+        "regra.condicoes.0.operador": 3,
+        "regra.parametros.destinatarios_eligiveis.decimal": 1,
+        "regra.parametros.destinatarios_eligiveis.str": 1,
+        "regra.parametros.destinatarios_eligiveis.int": 1,
+        "regra.parametros.destinatarios_eligiveis.bool": 1,
+        "regra.parametros.incisos_substituiveis.decimal": 1,
+        "regra.parametros.incisos_substituiveis.str": 1,
+        "regra.parametros.incisos_substituiveis.int": 1,
+        "regra.parametros.incisos_substituiveis.bool": 1,
+        "regra.parametros.documentos_requeridos.decimal": 1,
+        "regra.parametros.documentos_requeridos.str": 1,
+        "regra.parametros.documentos_requeridos.int": 1,
+        "regra.parametros.documentos_requeridos.bool": 1,
+        "regra.parametros.artigos_excluidos.decimal": 1,
+        "regra.parametros.artigos_excluidos.str": 1,
+        "regra.parametros.artigos_excluidos.int": 1,
+        "regra.parametros.artigos_excluidos.bool": 1,
+        "regra.parametros.fatores_considerados.decimal": 1,
+        "regra.parametros.fatores_considerados.str": 1,
+        "regra.parametros.fatores_considerados.int": 1,
+        "regra.parametros.fatores_considerados.bool": 1,
+        "regra.parametros.contrapartes_admitidas.decimal": 1,
+        "regra.parametros.contrapartes_admitidas.str": 1,
+        "regra.parametros.contrapartes_admitidas.int": 1,
+        "regra.parametros.contrapartes_admitidas.bool": 1,
+        "regra.parametros.subcategorias.decimal": 1,
+        "regra.parametros.subcategorias.str": 1,
+        "regra.parametros.subcategorias.int": 1,
+        "regra.parametros.subcategorias.bool": 1,
+        "regra.parametros.segmentos_excluidos.decimal": 1,
+        "regra.parametros.segmentos_excluidos.str": 1,
+        "regra.parametros.segmentos_excluidos.int": 1,
+        "regra.parametros.segmentos_excluidos.bool": 1,
+        "regra.parametros.artigos_beneficio.decimal": 1,
+        "regra.parametros.artigos_beneficio.str": 1,
+        "regra.parametros.artigos_beneficio.int": 1,
+        "regra.parametros.artigos_beneficio.bool": 1
+      },
+      "barradas_verificacao": 0,
+      "falhas_por_codigo": {},
+      "chamadas_extrator": 132,
+      "chamadas_validador": 0,
+      "iteracoes": 132,
+      "segundos": 812.6219346523285
+    }
+  }
+}

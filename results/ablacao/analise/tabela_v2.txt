@@ -1,0 +1,53 @@
+corpus de referência: 132 dispositivos
+
+  extrator config com_regra regras propostos descartadas conformidade fora_corpus integridade vazias barradas iteracoes s_por_disp
+gemma3-27b      A       105    105       120          15        0.875          98       0.067     12        0       132       4.75
+gemma3-27b      B       104    104       116          12        0.897           0         1.0     16        0       132       4.45
+gemma3-27b      C        96     98        99           1         0.99           0         1.0     35        0       132       4.23
+gemma3-27b      D        96     98        99           1         0.99           0         1.0     35       19       132       4.23
+gemma3-27b      E        96     96       239           1        0.996           0         1.0     35      154       274      12.95
+qwen35-27b      A        83     85        97          12        0.876           0         1.0     38        0       132       6.16
+qwen35-27b      B        76     80        88           8        0.909           0         1.0     48        0       132       5.08
+qwen35-27b      C        87     90        94           4        0.957           0         1.0     41        0       132       5.68
+qwen35-27b      D        87     90        94           4        0.957           0         1.0     41       10       132        5.7
+qwen35-27b      E        87     92       201           5        0.975           0         1.0     42       91       236      16.63
+ qwen35-9b      A        96     96       117          21        0.821           7       0.927     14        0       132       2.72
+ qwen35-9b      B       100    100       121          21        0.826           0         1.0     11        0       132       2.33
+ qwen35-9b      C        62     63        67           4         0.94           0         1.0     66        0       132       1.59
+ qwen35-9b      D        62     63        67           4         0.94           0         1.0     66        5       132       1.59
+ qwen35-9b      E        63     64        90           7        0.922           0         1.0     65       23       155       4.58
+
+falhas determinísticas por código
+  gemma3-27b   D  PARAM_FALTANTE=9, TRECHO_AUSENTE=5, PARAM_NAO_LITERAL=5, PARAM_FORA_DO_TRECHO=2, PARAM_NAO_NUMERICO=1
+  gemma3-27b   E  PARAM_FALTANTE=96, PARAM_NAO_LITERAL=51, TRECHO_AUSENTE=19, PARAM_FORA_DO_TRECHO=2, PARAM_NAO_NUMERICO=1
+  qwen35-27b   D  PARAM_FALTANTE=4, PARAM_NAO_LITERAL=3, PARAM_NAO_NUMERICO=2, TRECHO_AUSENTE=1
+  qwen35-27b   E  PARAM_NAO_NUMERICO=30, PARAM_NAO_LITERAL=25, PARAM_FALTANTE=23, PARAM_FORA_DO_TRECHO=11, TRECHO_AUSENTE=2
+  qwen35-9b    D  PARAM_NAO_LITERAL=3, PARAM_FALTANTE=2, TRECHO_AUSENTE=1
+  qwen35-9b    E  PARAM_NAO_LITERAL=21, TRECHO_AUSENTE=5, PARAM_FALTANTE=2, PARAM_NAO_NUMERICO=1, DISPOSITIVO_INEXISTENTE=1
+
+ciclo iterativo (config E)
+  gemma3-27b
+    iterações 274 para 132 dispositivos (2.08 por dispositivo), máximo observado numa regra: 1
+    chamadas: 274 extrator, 84 validador
+    veredictos: rejeitada=48, aprovada=36
+    encerramento: rejeitada=48, aprovada=36, falha_deterministica=12
+  qwen35-27b
+    iterações 236 para 132 dispositivos (1.79 por dispositivo), máximo observado numa regra: 12
+    chamadas: 236 extrator, 93 validador
+    veredictos: aprovada=41, rejeitada=31, revisar=1
+    encerramento: aprovada=42, rejeitada=31, confianca_abaixo_do_minimo=11, falha_deterministica=8
+  qwen35-9b
+    iterações 155 para 132 dispositivos (1.17 por dispositivo), máximo observado numa regra: 2
+    chamadas: 155 extrator, 60 validador
+    veredictos: rejeitada=39, aprovada=20
+    encerramento: rejeitada=39, aprovada=20, falha_deterministica=5
+
+divergência entre zero-shot (A) e skills (C), só caminhos resolvíveis
+  gemma3-27b   só em A:  18   só em C:   9   em ambas:  87
+  qwen35-27b   só em A:  13   só em C:  17   em ambas:  70
+  qwen35-9b    só em A:  34   só em C:   6   em ambas:  56
+  -> results/ablacao/analise/divergencia_A_C.csv
+
+amostra de reprovações do validador -> results/ablacao/analise/rejeicoes_validador.csv
+
+results/ablacao/analise/tabela_ablacao.csv
